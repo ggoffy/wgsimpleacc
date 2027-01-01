@@ -18,8 +18,10 @@
  * @author         Wedega - Email:<webmaster@wedega.com> - Website:<https://wedega.com> XOOPS Project (www.xoops.org) $
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgsimpleacc;
-use XoopsModules\Wgsimpleacc\Common;
+use Xoops\ModuleTools\Common;
 
 /**
  * @param \XoopsModule $module
@@ -28,7 +30,7 @@ use XoopsModules\Wgsimpleacc\Common;
 function xoops_module_pre_install_wgsimpleacc(\XoopsModule $module)
 {
     require \dirname(__DIR__) . '/preloads/autoloader.php';
-    $utility = new Wgsimpleacc\Utility();
+    $utility = new Common\SysUtility();
 
     //check for minimum XOOPS version
     $xoopsSuccess = $utility::checkVerXoops($module);
@@ -51,8 +53,8 @@ function xoops_module_install_wgsimpleacc(\XoopsModule $module)
     /** @var Wgsimpleacc\Utility $utility */
     /** @var Common\Configurator $configurator */
     $helper       = Wgsimpleacc\Helper::getInstance();
-    $utility      = new Wgsimpleacc\Utility();
-    $configurator = new Common\Configurator();
+    $utility      = new Common\SysUtility();
+    $configurator = new Common\Configurator($helper->path());
 
     // Load language files
     $helper->loadLanguage('admin');

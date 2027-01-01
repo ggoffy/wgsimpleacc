@@ -5,18 +5,18 @@
     <table class='outer'>
         <thead>
             <tr class='head'>
-                <th class="center"><{$smarty.const._MA_WGSIMPLEACC_ASSET_ID}></th>
-                <th class="center"><{$smarty.const._MA_WGSIMPLEACC_ASSET_NAME}></th>
-                <th class="center"><{$smarty.const._MA_WGSIMPLEACC_ASSET_REFERENCE}></th>
-                <th class="center"><{$smarty.const._MA_WGSIMPLEACC_ASSET_DESCR}></th>
-                <th class="center"><{$smarty.const._MA_WGSIMPLEACC_ASSET_COLOR}></th>
-                <th class="center"><{$smarty.const._MA_WGSIMPLEACC_ASSET_IECALC}></th>
-                <th class="center"><{$smarty.const._MA_WGSIMPLEACC_ASSET_ONLINE}></th>
-                <th class="center"><{$smarty.const._MA_WGSIMPLEACC_ASSET_BALANCE}></th>
-                <th class="center"><{$smarty.const._MA_WGSIMPLEACC_ASSET_PRIMARY}></th>
-                <th class="center"><{$smarty.const._MA_WGSIMPLEACC_DATECREATED}></th>
-                <th class="center"><{$smarty.const._MA_WGSIMPLEACC_SUBMITTER}></th>
-                <th class="center width5"><{$smarty.const._MA_WGSIMPLEACC_FORM_ACTION}></th>
+                <th class="center"><{$smarty.const._MD_WGSIMPLEACC_ASSET_ID}></th>
+                <th class="center"><{$smarty.const._MD_WGSIMPLEACC_ASSET_NAME}></th>
+                <th class="center"><{$smarty.const._MD_WGSIMPLEACC_ASSET_REFERENCE}></th>
+                <th class="center"><{$smarty.const._MD_WGSIMPLEACC_ASSET_DESCR}></th>
+                <th class="center"><{$smarty.const._MD_WGSIMPLEACC_ASSET_COLOR}></th>
+                <th class="center"><{$smarty.const._MD_WGSIMPLEACC_ASSET_IECALC}></th>
+                <th class="center"><{$smarty.const._MD_WGSIMPLEACC_ASSET_ONLINE}></th>
+                <th class="center"><{$smarty.const._MD_WGSIMPLEACC_ASSET_BALANCE}></th>
+                <th class="center"><{$smarty.const._MD_WGSIMPLEACC_ASSET_PRIMARY}></th>
+                <th class="center"><{$smarty.const._MD_WGSIMPLEACC_DATECREATED}></th>
+                <th class="center"><{$smarty.const._MD_WGSIMPLEACC_SUBMITTER}></th>
+                <th class="center width5"><{$smarty.const._MD_WGSIMPLEACC_FORM_ACTION}></th>
             </tr>
         </thead>
         <{if $assets_count|default:0}>
@@ -32,7 +32,7 @@
                                 <{if $color.code == $asset.color}>
                                     <span style="background-color:<{$asset.color}>;border:3px double #000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
                                 <{else}>
-                                    <a href="assets.php?op=savecolor&amp;as_id=<{$asset.id}>&amp;as_color=<{$color.code|substr:1}>" title="<{$color.name}>">
+                                    <a href="assets.php?op=savecolor&amp;as_id=<{$asset.id}>&amp;as_color=<{$color.code_nohash}>" title="<{$color.name}>">
                                         <span style="background-color:<{$color.code}>">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
                                     </a>
                                 <{/if}>

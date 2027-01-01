@@ -24,6 +24,8 @@ namespace XoopsModules\Wgsimpleacc;
  * @author         XOOPS Development Team - Email:<webmaster@wedega.com> - Website:<https://xoops.wedega.com>
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgsimpleacc;
 
 /**
@@ -55,7 +57,7 @@ class ClientsHandler extends \XoopsPersistableObjectHandler
      * retrieve a field
      *
      * @param int $id field id
-     * @param null fields
+     * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
     public function get($id = null, $fields = null)
@@ -166,7 +168,7 @@ class ClientsHandler extends \XoopsPersistableObjectHandler
         $form->setExtra('enctype="multipart/form-data"');
         $nameTray = new \XoopsFormElementTray('', '');
         $formText = new \XoopsFormText('', 'cli_name', 30, 100, $cliName);
-        $formText->setExtra('placeholder="' . \_MA_WGSIMPLEACC_FORM_PLACEHOLDER_NAME . '"');
+        $formText->setExtra('placeholder="' . \_MD_WGSIMPLEACC_FORM_PLACEHOLDER_NAME . '"');
         $nameTray->addElement($formText);
         $nameTray->addElement(new \XoopsFormLabel('', '<button class="btn btn-primary" type="submit"><i class="fa fa-search fa-fw"></i></button>'));
         $form->addElement($nameTray);

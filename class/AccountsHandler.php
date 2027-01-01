@@ -21,6 +21,8 @@ namespace XoopsModules\Wgsimpleacc;
  * @author         Goffy - XOOPS Development Team - Email:<webmaster@wedega.com> - Website:<https://xoops.wedega.com>
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgsimpleacc;
 use XoopsModules\Wgsimpleacc\Constants;
 
@@ -53,7 +55,7 @@ class AccountsHandler extends \XoopsPersistableObjectHandler
      * retrieve a field
      *
      * @param int $id field id
-     * @param null fields
+     * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
     public function get($id = null, $fields = null)
@@ -144,15 +146,10 @@ class AccountsHandler extends \XoopsPersistableObjectHandler
         if ($accountsCount > 0) {
             foreach (\array_keys($accountsAll) as $i) {
                 $level = $accountsAll[$i]->getVar('acc_level');
-                switch ($level) {
-                    case 1:
-                        $dots = \str_repeat('- ', $level);
-                        break;
-                    case 2:
-                    default:
-                        $dots = \str_repeat('&nbsp; ', $level) . \str_repeat('- ', $level);
-                        break;
-                }
+                $dots = match ((int)$level) {
+                    1 => \str_repeat('- ', $level),
+                    default => \str_repeat('&nbsp; ', $level) . \str_repeat('- ', $level),
+                };
                 $list[] = ['id' => $accountsAll[$i]->getVar('acc_id'), 'text' => $dots . $accountsAll[$i]->getVar('acc_key') . ' ' . $accountsAll[$i]->getVar('acc_name')];
             }
         } else {
@@ -199,7 +196,7 @@ class AccountsHandler extends \XoopsPersistableObjectHandler
                 $childsAll .= '<li style="display: list-item;" class="mjs-nestedSortable-branch mjs-nestedSortable-collapsed" id="menuItem_' . $itemsAll[$i]->getVar($itemId) . '">';
                 $childsAll .= '<div class="menuDiv">';
                 if ($child) {
-                    $childsAll .= '<span id="disclose_icon_' . $itemsAll[$i]->getVar($itemId) . '" title="' . \_MA_WGSIMPLEACC_LIST_CHILDS . '" class="disclose ui-icon ui-icon-plusthick"><span>-</span></span>';
+                    $childsAll .= '<span id="disclose_icon_' . $itemsAll[$i]->getVar($itemId) . '" title="' . \_MD_WGSIMPLEACC_LIST_CHILDS . '" class="disclose ui-icon ui-icon-plusthick"><span>-</span></span>';
                 }
                 $childsAll .= '<span>';
                 $childsAll .= '<span id="' . $itemsAll[$i]->getVar($itemId) . '" data-id="' . $itemsAll[$i]->getVar($itemId) . '" class="disclose_text itemTitle">';
@@ -210,18 +207,18 @@ class AccountsHandler extends \XoopsPersistableObjectHandler
                 }
                 $childsAll .= '</span>';
                 $childsAll .= '<span class="pull-right">';
-                $onlineText = (1 == (int)$itemsAll[$i]->getVar($itemOnline)) ? \_MA_WGSIMPLEACC_ONLINE : \_MA_WGSIMPLEACC_OFFLINE;
+                $onlineText = (1 == (int)$itemsAll[$i]->getVar($itemOnline)) ? \_MD_WGSIMPLEACC_ONLINE : \_MD_WGSIMPLEACC_OFFLINE;
                 switch ($itemsAll[$i]->getVar($itemClass)) {
                     case 'default':
                     default:
-                        $childsAll .= '<img class="wgsa-img" src="' . \WGSIMPLEACC_ICONS_URL . '/32/incomes.png" title="' . \_MA_WGSIMPLEACC_TRANSACTIONS_INCOMES . '" alt="' . \_MA_WGSIMPLEACC_TRANSACTIONS_INCOMES . '">';
-                        $childsAll .= '<img class="wgsa-img" src="' . \WGSIMPLEACC_ICONS_URL . '/32/expenses.png" title="' . \_MA_WGSIMPLEACC_TRANSACTIONS_EXPENSES . '" alt="' . \_MA_WGSIMPLEACC_TRANSACTIONS_EXPENSES . '">';
+                        $childsAll .= '<img class="wgsa-img" src="' . \WGSIMPLEACC_ICONS_URL . '/32/incomes.png" title="' . \_MD_WGSIMPLEACC_TRANSACTIONS_INCOMES . '" alt="' . \_MD_WGSIMPLEACC_TRANSACTIONS_INCOMES . '">';
+                        $childsAll .= '<img class="wgsa-img" src="' . \WGSIMPLEACC_ICONS_URL . '/32/expenses.png" title="' . \_MD_WGSIMPLEACC_TRANSACTIONS_EXPENSES . '" alt="' . \_MD_WGSIMPLEACC_TRANSACTIONS_EXPENSES . '">';
                         break;
                     case Constants::CLASS_EXPENSES:
-                        $childsAll .= '<img class="wgsa-img-online" src="' . \WGSIMPLEACC_ICONS_URL . '/32/expenses.png" title="' . \_MA_WGSIMPLEACC_TRANSACTIONS_EXPENSES . '" alt="' . \_MA_WGSIMPLEACC_TRANSACTIONS_EXPENSES . '">';
+                        $childsAll .= '<img class="wgsa-img-online" src="' . \WGSIMPLEACC_ICONS_URL . '/32/expenses.png" title="' . \_MD_WGSIMPLEACC_TRANSACTIONS_EXPENSES . '" alt="' . \_MD_WGSIMPLEACC_TRANSACTIONS_EXPENSES . '">';
                         break;
                     case Constants::CLASS_INCOME:
-                        $childsAll .= '<img class="wgsa-img-online" src="' . \WGSIMPLEACC_ICONS_URL . '/32/incomes.png" title="' . \_MA_WGSIMPLEACC_TRANSACTIONS_INCOMES . '" alt="' . \_MA_WGSIMPLEACC_TRANSACTIONS_INCOMES . '">';
+                        $childsAll .= '<img class="wgsa-img-online" src="' . \WGSIMPLEACC_ICONS_URL . '/32/incomes.png" title="' . \_MD_WGSIMPLEACC_TRANSACTIONS_INCOMES . '" alt="' . \_MD_WGSIMPLEACC_TRANSACTIONS_INCOMES . '">';
                         break;
                 }
                 $crTransactions = new \CriteriaCompo();
@@ -233,7 +230,7 @@ class AccountsHandler extends \XoopsPersistableObjectHandler
                 if (0 === $transactionsCount) {
                     $childsAll .= ' disabled';
                 }
-                $childsAll .= '" href="transactions.php?op=list&displayfilter=1&amp;' . $itemId . '=' . $itemsAll[$i]->getVar($itemId) . '" title="' . \_MA_WGSIMPLEACC_TRANSACTIONS . '">(' . $transactionsCount . ') ' . \_MA_WGSIMPLEACC_TRANSACTIONS . '</a>';
+                $childsAll .= '" href="transactions.php?op=list&displayfilter=1&amp;' . $itemId . '=' . $itemsAll[$i]->getVar($itemId) . '" title="' . \_MD_WGSIMPLEACC_TRANSACTIONS . '">(' . $transactionsCount . ') ' . \_MD_WGSIMPLEACC_TRANSACTIONS . '</a>';
                 $childsAll .= '<a class="btn btn-primary wgsa-btn-list" href="accounts.php?op=edit&amp;' . $itemId . '=' . $itemsAll[$i]->getVar($itemId) . '" title="' . \_EDIT . '">' . \_EDIT . '</a>';
                 $childsAll .= '<a class="btn btn btn-danger wgsa-btn-list';
                 if ($transactionsCount > 0) {
@@ -470,10 +467,10 @@ class AccountsHandler extends \XoopsPersistableObjectHandler
                 $arrayAccTree[$i]['color'] = $itemsAll[$i]->getVar('acc_color');
                 $arrayAccTree[$i]['tracount'] = $transactionsCount;
                 $arrayAccTree[$i]['online'] = 0;
-                $arrayAccTree[$i]['online_text'] = \_MA_WGSIMPLEACC_OFFLINE;
+                $arrayAccTree[$i]['online_text'] = \_MD_WGSIMPLEACC_OFFLINE;
                 if (Constants::ONOFF_ONLINE == $itemsAll[$i]->getVar('acc_online')) {
                     $arrayAccTree[$i]['online'] = 1;
-                    $arrayAccTree[$i]['online_text'] = \_MA_WGSIMPLEACC_ONLINE;
+                    $arrayAccTree[$i]['online_text'] = \_MD_WGSIMPLEACC_ONLINE;
                 }
                 $child     = $this->getArrayTreeOfAccounts($i);
                 if ($child) {

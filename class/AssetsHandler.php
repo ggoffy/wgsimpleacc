@@ -21,6 +21,8 @@ namespace XoopsModules\Wgsimpleacc;
  * @author         Goffy - XOOPS Development Team - Email:<webmaster@wedega.com> - Website:<https://xoops.wedega.com>
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgsimpleacc;
 use XoopsModules\Wgsimpleacc\Utility;
 
@@ -53,7 +55,7 @@ class AssetsHandler extends \XoopsPersistableObjectHandler
      * retrieve a field
      *
      * @param int $id field id
-     * @param null fields
+     * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
     public function get($id = null, $fields = null)
@@ -136,6 +138,9 @@ class AssetsHandler extends \XoopsPersistableObjectHandler
         $sql .= 'GROUP BY ' . $xoopsDB->prefix('wgsimpleacc_transactions') . '.tra_asid ';
         $sql .= 'ORDER BY ' . $xoopsDB->prefix('wgsimpleacc_transactions') . '.tra_asid;';
         $result = $xoopsDB->query($sql);
+        if (!$xoopsDB->isResultSet($result) || !$result instanceof \mysqli_result) {
+            throw new \RuntimeException('Database query in getCurrentAssetsValues failed');
+        }
         while (list($balAsid, $sumIn, $sumOut) = $xoopsDB->fetchRow($result)) {
             $assetsObj = $assetsHandler->get($balAsid);
             $asName = $assetsObj->getVar('as_name');
@@ -204,8 +209,8 @@ class AssetsHandler extends \XoopsPersistableObjectHandler
         $currenciesHandler = $helper->getHandler('Currencies');
 
         $ret = [];
-        $sumAmountStartTotal = (float)0;
-        $sumAmountEndTotal   = (float)0;
+        $sumAmountStartTotal = 0.0;
+        $sumAmountEndTotal   = 0.0;
         $balCurid = $currenciesHandler->getPrimaryCurrency() > 0 ? $currenciesHandler->getPrimaryCurrency() : 0;
 
         $assetsAll = $assetsHandler->getAll();
@@ -223,10 +228,10 @@ class AssetsHandler extends \XoopsPersistableObjectHandler
             $crBalances->setOrder('DESC');
             $crBalances->setStart();
             $crBalances->setLimit(1);
-            $balAmountStart = (float)0;
-            $sumAmountin    = (float)0;
-            $sumAmountout   = (float)0;
-            $balDate        = (float)0;
+            $balAmountStart = 0.0;
+            $sumAmountin    = 0.0;
+            $sumAmountout   = 0.0;
+            $balDate        = 0.0;
             $balancesAll = $balancesHandler->getAll($crBalances);
             foreach (\array_keys($balancesAll) as $b) {
                 $balAmountStart = $balancesAll[$b]->getVar('bal_amountend');
@@ -272,7 +277,7 @@ class AssetsHandler extends \XoopsPersistableObjectHandler
         if ($includeSum) {
             $ret[] = [
                 'id' => 0,
-                'name' => \_MA_WGSIMPLEACC_SUMS,
+                'name' => \_MD_WGSIMPLEACC_SUMS,
                 'date' => 0,
                 'amount_start_val' => $sumAmountStartTotal,
                 'amount_start' => Utility::FloatToString($sumAmountStartTotal),
@@ -356,7 +361,7 @@ class AssetsHandler extends \XoopsPersistableObjectHandler
 
         // reset all
         $strSQL = 'UPDATE ' . $GLOBALS['xoopsDB']->prefix('wgsimpleacc_assets') . ' SET ' . $GLOBALS['xoopsDB']->prefix('wgsimpleacc_assets') . '.as_primary = 0';
-        $GLOBALS['xoopsDB']->queryF($strSQL);
+        $GLOBALS['xoopsDB']->exec($strSQL);
         // Set Vars
         $assetsObj->setVar('as_primary', 1);
         // Insert Data

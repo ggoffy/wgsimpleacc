@@ -22,6 +22,8 @@ namespace XoopsModules\Wgsimpleacc\Common;
  * @link      https://xoops.org
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 class MigrateHelper
 {
 
@@ -49,7 +51,6 @@ class MigrateHelper
     /**
      * Create a yaml file based on a sql file
      *
-     * @param null
      * @return bool
      */
     public function createSchemaFromSqlfile(): bool
@@ -100,7 +101,7 @@ class MigrateHelper
                 $tables[$tableName]['columns'] = [];
                 $tables[$tableName]['keys'] = [];
             } else {
-                if (false == $skip) {
+                if (!$skip) {
                     if (')' === \mb_strtoupper(\substr($line, 0, 1))) {
                         // end of table definition
                         // get options
@@ -164,7 +165,7 @@ class MigrateHelper
 
         // create new file and write schema array into this file
         $myfile = \fopen($this->fileYaml, "w");
-        if (false == $myfile || \is_null($myfile)) {
+        if (!$myfile) {
             \xoops_error('Error: Unable to open sql file!');
             return false;
         }
@@ -201,7 +202,7 @@ class MigrateHelper
      * @param string $line
      * @return array|bool
      */
-    private function getColumns (string $line)
+    private function getColumns (string $line): bool|array
     {
 
         $columns = [];
@@ -219,16 +220,17 @@ class MigrateHelper
         }
         $columns['name'] = $name;
         // update quotes
-        if (\strpos($attributes, "''") > 0) {
-            $attributes = \trim(\str_replace("''", "''''''''" , $attributes));
-        } elseif (\strpos($attributes, "'") > 0) {
-            $attributes = \trim(\str_replace("'", "''" , $attributes));
+        $attributes = \trim($attributes);
+        if (\strpos($attributes, "'") > 0) {
+            $columns['attributes'] = '" ' . $attributes . ' "';
+        } else {
+            $columns['attributes'] = "' " . $attributes . " '";
         }
-        $columns['attributes'] = "' " . $attributes . " '";
 
         return $columns;
 
     }
+
 
     /**
      * Extract options of table from given line

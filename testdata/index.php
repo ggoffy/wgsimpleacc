@@ -19,10 +19,7 @@ use Xmf\Module\Helper;
 use Xmf\Request;
 use Xmf\Yaml;
 use XoopsModules\Wgsimpleacc;
-use XoopsModules\Wgsimpleacc\{
-    Common,
-    Utility
-};
+use Xoops\ModuleTools\Common;
 
 require_once \dirname(__DIR__, 3) . '/include/cp_header.php';
 require \dirname(__DIR__) . '/preloads/autoloader.php';
@@ -38,14 +35,15 @@ $helper->loadLanguage('common');
 
 switch ($op) {
     case 'load':
-        if (Request::hasVar('ok', 'REQUEST') && 1 == $_REQUEST['ok']) {
+        if (Request::hasVar('ok', 'REQUEST') && 1 == Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('../admin/index.php', 3, \implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             loadSampleData();
         } else {
             xoops_cp_header();
-            xoops_confirm(['ok' => 1, 'op' => 'load'], 'index.php', \constant('CO_' . $moduleDirNameUpper . '_' . 'ADD_SAMPLEDATA_OK'), \constant('CO_' . $moduleDirNameUpper . '_' . 'CONFIRM'));
+            echo '<div style="margin:20px"></div>';
+            xoops_confirm(['ok' => 1, 'op' => 'load'], 'index.php', \constant('_CO_WGSIMPLEACC_ADD_SAMPLEDATA_OK'), \constant('_CO_WGSIMPLEACC_CONFIRM'));
             xoops_cp_footer();
         }
         break;
@@ -61,10 +59,11 @@ function loadSampleData()
     global $xoopsConfig;
 
     $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
-    $utility      = new Wgsimpleacc\Utility();
-    $configurator = new Common\Configurator();
+    $helper = Wgsimpleacc\Helper::getInstance();
+
+    $utility      = new Common\SysUtility();
+    $configurator = new Common\Configurator($helper->path());
 
     $tables = Helper::getHelper($moduleDirName)->getModule()->getInfo('tables');
 
@@ -95,14 +94,15 @@ function loadSampleData()
             $utility::rcopy($src, $dest);
         }
     }
-    \redirect_header('../admin/index.php', 1, \constant('CO_' . $moduleDirNameUpper . '_' . 'SAMPLEDATA_SUCCESS'));
+    \redirect_header('../admin/index.php', 1, \constant('_CO_WGSIMPLEACC_SAMPLEDATA_SUCCESS'));
 }
 
 function saveSampleData()
 {
     global $xoopsConfig;
-    
-    $configurator = new Common\Configurator();
+
+    $helper = Wgsimpleacc\Helper::getInstance();
+    $configurator = new Common\Configurator($helper->path());
 
     $moduleDirName      = \basename(\dirname(__DIR__));
     $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
@@ -111,10 +111,10 @@ function saveSampleData()
 
     $languageFolder = __DIR__ . '/' . $xoopsConfig['language'];
     if (!\file_exists($languageFolder . '/')) {
-       Utility::createFolder($languageFolder . '/');
+       Common\SysUtility::createFolder($languageFolder . '/');
     }
     $exportFolder = $languageFolder . '/Exports-' . date('Y-m-d-H-i-s') . '/';
-    Utility::createFolder($exportFolder);
+    Common\SysUtility::createFolder($exportFolder);
 
     // save module tables
     foreach ($tables as $table) {
@@ -133,44 +133,42 @@ function saveSampleData()
         foreach (\array_keys($configurator->copyTestFolders) as $i) {
             $src  = $configurator->copyTestFolders[$i][1];
             $dest = $configurator->copyTestFolders[$i][0];
-            Utility::rcopy($src, $dest);
+            Common\SysUtility::rcopy($src, $dest);
         }
     }
-    \redirect_header('../admin/index.php', 1, \constant('CO_' . $moduleDirNameUpper . '_' . 'SAVE_SAMPLEDATA_SUCCESS'));
+    \redirect_header('../admin/index.php', 1, \constant('_CO_WGSIMPLEACC_SAVE_SAMPLEDATA_SUCCESS'));
 }
 
 function exportSchema()
 {
     $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
     try {
         // TODO set exportSchema
         //        $migrate = new Wgsimpleacc\Migrate($moduleDirName);
         //        $migrate->saveCurrentSchema();
         //
-        //        \redirect_header('../admin/index.php', 1, \constant('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA_SUCCESS'));
+        //        \redirect_header('../admin/index.php', 1, \constant('_CO_WGSIMPLEACC_EXPORT_SCHEMA_SUCCESS'));
     } catch (\Exception $e) {
-        exit(\constant('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA_ERROR'));
+        exit(\constant('_CO_WGSIMPLEACC_EXPORT_SCHEMA_ERROR'));
     }
 
 }
 
-/**
+ /**
  * loadTableFromArrayWithReplace
- *
- * @param string $table  value with should be used insead of original value of $search
- *
- * @param array  $data   array of rows to insert
- *                       Each element of the outer array represents a single table row.
- *                       Each row is an associative array in 'column' => 'value' format.
- * @param string $search name of column for which the value should be replaced
- * @param        $replace
+ * @param string $table   name of the table to load data into
+ * @param array  $data    array of rows to insert
+ *                         Each element of the outer array represents a single table row.
+ *                         Each row is an associative array in 'column' => 'value' format.
+ * @param string $search  name of column for which the value should be replaced
+ * @param mixed  $replace value to use instead of the original value in the $search column
  * @return int number of rows inserted
+ * @throws Exception
  */
 function loadTableFromArrayWithReplace($table, $data, $search, $replace)
 {
-    /** @var \XoopsDatabase */
+    /** @var \XoopsDatabase $db */
     $db = \XoopsDatabaseFactory::getDatabaseConnection();
 
     $prefixedTable = $db->prefix($table);
@@ -178,7 +176,7 @@ function loadTableFromArrayWithReplace($table, $data, $search, $replace)
 
     $sql = 'DELETE FROM ' . $prefixedTable . ' WHERE `' . $search . '`=' . $db->quote($replace);
 
-    $result = $db->queryF($sql);
+    $result = $db->exec($sql);
 
     foreach ($data as $row) {
         $insertInto  = 'INSERT INTO ' . $prefixedTable . ' (';
@@ -202,7 +200,7 @@ function loadTableFromArrayWithReplace($table, $data, $search, $replace)
 
         $sql = $insertInto . ') ' . $valueClause . ')';
 
-        $result = $db->queryF($sql);
+        $result = $db->exec($sql);
         if (false !== $result) {
             ++$count;
         }

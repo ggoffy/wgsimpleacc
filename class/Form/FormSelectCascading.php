@@ -63,6 +63,8 @@ use XoopsFormSelect;
 
 \defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
+\xoops_load('XoopsFormLoader');
+
 /**
  * Create cascading form select
  */
@@ -118,7 +120,7 @@ class FormSelectCascading extends \XoopsFormSelect
             $ret .= ' secondList" ';
         }
         $ret .= ' size="' . $this->getSize() . '"' . $this->getExtra();
-        if ($this->isMultiple() != false) {
+        if ($this->isMultiple()) {
             $ret .= ' name="' . $ele_name . '[]" id="' . $ele_name . '" title="' . $ele_title
                 . ' multiple="multiple">';
         } else {
@@ -129,10 +131,10 @@ class FormSelectCascading extends \XoopsFormSelect
             if (count($ele_value) > 0 && in_array($ele_option['id'], $ele_value) && ((int)$ele_option['init'] === (int)$ele_option['rel'])) {
                 $ret .= ' selected';
             }
-            if (1 === (int)$ele_type) {
+            if (1 === $ele_type) {
                 $ret .= ' data-ref="' . $ele_option['id'] . '"';
             }
-            if (2 === (int)$ele_type) {
+            if (2 === $ele_type) {
                 $ret .= ' data-belong="' . $ele_option['rel'] . '"';
             }
             if ((int)$ele_option['init'] !== (int)$ele_option['rel']) {
@@ -142,7 +144,7 @@ class FormSelectCascading extends \XoopsFormSelect
         }
         $ret .= '</select>';
 
-        if (1 === (int)$ele_type) {
+        if (1 === $ele_type) {
             $ret .= '<script>
                     $(document).ready(function(){
                         $(".selectFilter").on("change",function(){
@@ -169,7 +171,7 @@ class FormSelectCascading extends \XoopsFormSelect
      * @return int
      */
     public function getType() {
-        return $this->type;
+        return (int)$this->type;
     }
 
     /**

@@ -18,6 +18,8 @@
  * @author         Goffy - XOOPS Development Team - Email:<webmaster@wedega.com> - Website:<https://xoops.wedega.com>
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgsimpleacc;
 use XoopsModules\Wgsimpleacc\Helper;
 
@@ -134,7 +136,6 @@ function wgsimpleacc_search($queryarray, $andor, $limit, $offset, $userid)
         ];
     }
     unset($crKeywords);
-    unset($crKeyword);
     unset($crUser);
     unset($crSearch);
 
@@ -185,7 +186,6 @@ function wgsimpleacc_search($queryarray, $andor, $limit, $offset, $userid)
         ];
     }
     unset($crKeywords);
-    unset($crKeyword);
     unset($crUser);
     unset($crSearch);
 
@@ -235,7 +235,6 @@ function wgsimpleacc_search($queryarray, $andor, $limit, $offset, $userid)
         ];
     }
     unset($crKeywords);
-    unset($crKeyword);
     unset($crUser);
     unset($crSearch);
 

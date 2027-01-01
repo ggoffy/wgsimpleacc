@@ -12,7 +12,7 @@
 /**
  * wgSimpleAcc module for xoops
  *
- * @copyright      2020 XOOPS Project (https://xooops.org)
+ * @copyright      2026 XOOPS Project (https://xooops.org)
  * @license        GPL 2.0 or later
  * @package        wgsimpleacc
  * @author         Goffy - XOOPS Development Team - Email:<webmaster@wedega.com> - Website:<https://xoops.wedega.com>
@@ -22,11 +22,11 @@ use Xmf\Request;
 use XoopsModules\Wgsimpleacc;
 use XoopsModules\Wgsimpleacc\Constants;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 
 // Template Index
 $templateMain = 'wgsimpleacc_admin_permissions.tpl';
-$GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('permissions.php'));
+$GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('permissions.php'));
 
 $op = Request::getCmd('op', 'global');
 
@@ -96,4 +96,4 @@ if (true !== $permFound) {
     \redirect_header('permissions.php', 3, \_AM_WGSIMPLEACC_NO_PERMISSIONS_SET);
     exit();
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

@@ -26,6 +26,8 @@ namespace XoopsModules\Wgsimpleacc;
  * @since        
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use Xmf\Request;
 use XoopsModules\Wgsimpleacc;
 use XoopsModules\Wgsimpleacc\{Helper, Constants, Form\FormInline};
@@ -35,11 +37,11 @@ use XoopsModules\Wgsimpleacc\{Helper, Constants, Form\FormInline};
  */
 class Utility
 {
-    use Common\VersionChecks; //checkVerXoops, checkVerPhp Traits
+    use \Xoops\ModuleTools\Common\VersionChecks; //checkVerXoops, checkVerPhp Traits
 
-    use Common\ServerStats; // getServerStats Trait
+    use \Xoops\ModuleTools\Common\ServerStats; // getServerStats Trait
 
-    use Common\FilesManagement; // Files Management Trait
+    use \Xoops\ModuleTools\Common\FilesManagement; // Files Management Trait
 
     /**
      * @public function to convert float into string
@@ -65,22 +67,22 @@ class Utility
         switch ($status) {
             case Constants::TRASTATUS_NONE:
             default:
-                $status_text = \_MA_WGSIMPLEACC_TRASTATUS_NONE;
+                $status_text = \_MD_WGSIMPLEACC_TRASTATUS_NONE;
                 break;
             case Constants::TRASTATUS_DELETED:
-                $status_text = \_MA_WGSIMPLEACC_TRASTATUS_DELETED;
+                $status_text = \_MD_WGSIMPLEACC_TRASTATUS_DELETED;
                 break;
             case Constants::TRASTATUS_CREATED:
-                $status_text = \_MA_WGSIMPLEACC_TRASTATUS_CREATED;
+                $status_text = \_MD_WGSIMPLEACC_TRASTATUS_CREATED;
                 break;
             case Constants::TRASTATUS_SUBMITTED:
-                $status_text = \_MA_WGSIMPLEACC_TRASTATUS_SUBMITTED;
+                $status_text = \_MD_WGSIMPLEACC_TRASTATUS_SUBMITTED;
                 break;
             case Constants::TRASTATUS_APPROVED:
-                $status_text = \_MA_WGSIMPLEACC_TRASTATUS_APPROVED;
+                $status_text = \_MD_WGSIMPLEACC_TRASTATUS_APPROVED;
                 break;
             case Constants::TRASTATUS_LOCKED:
-                $status_text = \_MA_WGSIMPLEACC_TRASTATUS_LOCKED;
+                $status_text = \_MD_WGSIMPLEACC_TRASTATUS_LOCKED;
                 break;
         }
 
@@ -96,13 +98,13 @@ class Utility
         switch ($status) {
             case Constants::BALSTATUS_NONE:
             default:
-                $status_text = \_MA_WGSIMPLEACC_BALSTATUS_NONE;
+                $status_text = \_MD_WGSIMPLEACC_BALSTATUS_NONE;
                 break;
             case Constants::BALSTATUS_APPROVED:
-                $status_text = \_MA_WGSIMPLEACC_BALSTATUS_APPROVED;
+                $status_text = \_MD_WGSIMPLEACC_BALSTATUS_APPROVED;
                 break;
             case Constants::BALSTATUS_TEMPORARY:
-                $status_text = \_MA_WGSIMPLEACC_BALSTATUS_TEMPORARY;
+                $status_text = \_MD_WGSIMPLEACC_BALSTATUS_TEMPORARY;
                 break;
         }
 
@@ -116,28 +118,28 @@ class Utility
     public static function getColors()
     {
         $colors = [];
-        $colors[] = ['name' => 'lightred',    'code' => '#ff9999', 'descr' => \_MA_WGSIMPLEACC_COLOR_LIGHTRED];
-        $colors[] = ['name' => 'red',         'code' => '#ff3333', 'descr' => \_MA_WGSIMPLEACC_COLOR_RED];
-        $colors[] = ['name' => 'darkred',     'code' => '#990000', 'descr' => \_MA_WGSIMPLEACC_COLOR_DARKRED];
-        $colors[] = ['name' => 'lightorange', 'code' => '#ffcc99', 'descr' => \_MA_WGSIMPLEACC_COLOR_LIGHTORANGE];
-        $colors[] = ['name' => 'orange',      'code' => '#ff9933', 'descr' => \_MA_WGSIMPLEACC_COLOR_ORANGE];
-        $colors[] = ['name' => 'darkorange',  'code' => '#993300', 'descr' => \_MA_WGSIMPLEACC_COLOR_DARKORANGE];
-        $colors[] = ['name' => 'lightyellow', 'code' => '#ffffcc', 'descr' => \_MA_WGSIMPLEACC_COLOR_LIGHTYELLOW];
-        $colors[] = ['name' => 'yellow',      'code' => '#ffff66', 'descr' => \_MA_WGSIMPLEACC_COLOR_YELLOW];
-        $colors[] = ['name' => 'darkyellow',  'code' => '#999900', 'descr' => \_MA_WGSIMPLEACC_COLOR_DARKYELLOW];
-        $colors[] = ['name' => 'lightgreen',  'code' => '#ccff99', 'descr' => \_MA_WGSIMPLEACC_COLOR_LIGHTGREEN];
-        $colors[] = ['name' => 'green',       'code' => '#66cc00', 'descr' => \_MA_WGSIMPLEACC_COLOR_GREEN];
-        $colors[] = ['name' => 'darkgreen',   'code' => '#339900', 'descr' => \_MA_WGSIMPLEACC_COLOR_DARKGREEN];
-        $colors[] = ['name' => 'lightblue',   'code' => '#99ccff', 'descr' => \_MA_WGSIMPLEACC_COLOR_LIGHTBLUE];
-        $colors[] = ['name' => 'blue',        'code' => '#3399ff', 'descr' => \_MA_WGSIMPLEACC_COLOR_BLUE];
-        $colors[] = ['name' => 'darkblue',    'code' => '#0066cc', 'descr' => \_MA_WGSIMPLEACC_COLOR_DARKBLUE];
-        $colors[] = ['name' => 'purple',      'code' => '#9966cc', 'descr' => \_MA_WGSIMPLEACC_COLOR_LIGHTPURPLE];
-        $colors[] = ['name' => 'lightpurple', 'code' => '#cc99ff', 'descr' => \_MA_WGSIMPLEACC_COLOR_PURPLE];
-        $colors[] = ['name' => 'darkpurple',  'code' => '#660099', 'descr' => \_MA_WGSIMPLEACC_COLOR_DARKPURPLE];
-        $colors[] = ['name' => 'lightbrown',  'code' => '#996666', 'descr' => \_MA_WGSIMPLEACC_COLOR_LIGHTBROWN];
-        $colors[] = ['name' => 'brown',       'code' => '#663300', 'descr' => \_MA_WGSIMPLEACC_COLOR_BROWN];
-        $colors[] = ['name' => 'darkbrown',   'code' => '#330000', 'descr' => \_MA_WGSIMPLEACC_COLOR_DARKBROWN];
-        $colors[] = ['name' => 'grey',        'code' => '#999999', 'descr' => \_MA_WGSIMPLEACC_COLOR_GREY];
+        $colors[] = ['name' => 'lightred',    'code' => '#ff9999', 'code_nohash' => 'ff9999', 'descr' => \_MD_WGSIMPLEACC_COLOR_LIGHTRED];
+        $colors[] = ['name' => 'red',         'code' => '#ff3333', 'code_nohash' => 'ff3333', 'descr' => \_MD_WGSIMPLEACC_COLOR_RED];
+        $colors[] = ['name' => 'darkred',     'code' => '#990000', 'code_nohash' => '990000', 'descr' => \_MD_WGSIMPLEACC_COLOR_DARKRED];
+        $colors[] = ['name' => 'lightorange', 'code' => '#ffcc99', 'code_nohash' => 'ffcc99', 'descr' => \_MD_WGSIMPLEACC_COLOR_LIGHTORANGE];
+        $colors[] = ['name' => 'orange',      'code' => '#ff9933', 'code_nohash' => 'ff9933', 'descr' => \_MD_WGSIMPLEACC_COLOR_ORANGE];
+        $colors[] = ['name' => 'darkorange',  'code' => '#993300', 'code_nohash' => '993300', 'descr' => \_MD_WGSIMPLEACC_COLOR_DARKORANGE];
+        $colors[] = ['name' => 'lightyellow', 'code' => '#ffffcc', 'code_nohash' => 'ffffcc', 'descr' => \_MD_WGSIMPLEACC_COLOR_LIGHTYELLOW];
+        $colors[] = ['name' => 'yellow',      'code' => '#ffff66', 'code_nohash' => 'ffff66', 'descr' => \_MD_WGSIMPLEACC_COLOR_YELLOW];
+        $colors[] = ['name' => 'darkyellow',  'code' => '#999900', 'code_nohash' => '999900', 'descr' => \_MD_WGSIMPLEACC_COLOR_DARKYELLOW];
+        $colors[] = ['name' => 'lightgreen',  'code' => '#ccff99', 'code_nohash' => 'ccff99', 'descr' => \_MD_WGSIMPLEACC_COLOR_LIGHTGREEN];
+        $colors[] = ['name' => 'green',       'code' => '#66cc00', 'code_nohash' => '66cc00', 'descr' => \_MD_WGSIMPLEACC_COLOR_GREEN];
+        $colors[] = ['name' => 'darkgreen',   'code' => '#339900', 'code_nohash' => '339900', 'descr' => \_MD_WGSIMPLEACC_COLOR_DARKGREEN];
+        $colors[] = ['name' => 'lightblue',   'code' => '#99ccff', 'code_nohash' => '99ccff', 'descr' => \_MD_WGSIMPLEACC_COLOR_LIGHTBLUE];
+        $colors[] = ['name' => 'blue',        'code' => '#3399ff', 'code_nohash' => '3399ff', 'descr' => \_MD_WGSIMPLEACC_COLOR_BLUE];
+        $colors[] = ['name' => 'darkblue',    'code' => '#0066cc', 'code_nohash' => '0066cc', 'descr' => \_MD_WGSIMPLEACC_COLOR_DARKBLUE];
+        $colors[] = ['name' => 'purple',      'code' => '#9966cc', 'code_nohash' => '9966cc', 'descr' => \_MD_WGSIMPLEACC_COLOR_LIGHTPURPLE];
+        $colors[] = ['name' => 'lightpurple', 'code' => '#cc99ff', 'code_nohash' => 'cc99ff', 'descr' => \_MD_WGSIMPLEACC_COLOR_PURPLE];
+        $colors[] = ['name' => 'darkpurple',  'code' => '#660099', 'code_nohash' => '660099', 'descr' => \_MD_WGSIMPLEACC_COLOR_DARKPURPLE];
+        $colors[] = ['name' => 'lightbrown',  'code' => '#996666', 'code_nohash' => '996666', 'descr' => \_MD_WGSIMPLEACC_COLOR_LIGHTBROWN];
+        $colors[] = ['name' => 'brown',       'code' => '#663300', 'code_nohash' => '663300', 'descr' => \_MD_WGSIMPLEACC_COLOR_BROWN];
+        $colors[] = ['name' => 'darkbrown',   'code' => '#330000', 'code_nohash' => '330000', 'descr' => \_MD_WGSIMPLEACC_COLOR_DARKBROWN];
+        $colors[] = ['name' => 'grey',        'code' => '#999999', 'code_nohash' => '999999', 'descr' => \_MD_WGSIMPLEACC_COLOR_GREY];
 
         return $colors;
     }
@@ -177,14 +179,14 @@ class Utility
         //linebreak
         $form->addElement(new \XoopsFormHidden('linebreak', ''));
         //Form  Tray with select date from/to
-        $selectFromToTray = new \XoopsFormElementTray(\_MA_WGSIMPLEACC_FILTERBY_PERIOD . ': ', '&nbsp;');
-        $selectFromToTray->addElement(new \XoopsFormTextDateSelect(\_MA_WGSIMPLEACC_FILTER_PERIODFROM, 'filterFrom', '', $filterFrom));
-        $selectFromToTray->addElement(new \XoopsFormTextDateSelect(\_MA_WGSIMPLEACC_FILTER_PERIODTO, 'filterTo', '', $filterTo));
+        $selectFromToTray = new \XoopsFormElementTray(\_MD_WGSIMPLEACC_FILTERBY_PERIOD . ': ', '&nbsp;');
+        $selectFromToTray->addElement(new \XoopsFormTextDateSelect(\_MD_WGSIMPLEACC_FILTER_PERIODFROM, 'filterFrom', '', $filterFrom));
+        $selectFromToTray->addElement(new \XoopsFormTextDateSelect(\_MD_WGSIMPLEACC_FILTER_PERIODTO, 'filterTo', '', $filterTo));
         $form->addElement($selectFromToTray);
         //linebreak
         $form->addElement(new \XoopsFormHidden('linebreak', ''));
         //button
-        $btnApply = new \XoopsFormButton('', 'submit', \_MA_WGSIMPLEACC_FILTER_APPLY, 'submit');
+        $btnApply = new \XoopsFormButton('', 'submit', \_MD_WGSIMPLEACC_FILTER_APPLY, 'submit');
         $form->addElement($btnApply);
         $form->addElement(new \XoopsFormHidden('op', $op));
 
@@ -575,7 +577,7 @@ class Utility
     public static function makeDonationForm($about)
     {
         $donationform = [
-            0   => '<form name="donation" id="donation" action="http://www.txmodxoops.org/modules/xdonations/" method="post" onsubmit="return xoopsFormValidate_donation();">',
+            0   => '<form name="donation" id="donation" action="https://www.txmodxoops.org/modules/xdonations/" method="post" onsubmit="return xoopsFormValidate_donation();">',
             1   => '<table class="outer" cellspacing="1" width="100%"><tbody><tr><th colspan="2">'
                    . \_AM_WGSIMPLEACC_ABOUT_MAKE_DONATION
                    . '</th></tr><tr align="left" valign="top"><td class="head"><div class="xoops-form-element-caption-required"><span class="caption-text">'
@@ -585,7 +587,7 @@ class Utility
                    . '" title="'
                    . _SUBMIT
                    . '" type="submit"></td></tr></tbody></table>',
-            2   => '<input name="op" id="op" value="createinvoice" type="hidden"><input name="plugin" id="plugin" value="donations" type="hidden"><input name="donation" id="donation" value="1" type="hidden"><input name="drawfor" id="drawfor" value="Chronolabs Co-Operative" type="hidden"><input name="drawto" id="drawto" value="%s" type="hidden"><input name="drawto_email" id="drawto_email" value="%s" type="hidden"><input name="key" id="key" value="%s" type="hidden"><input name="currency" id="currency" value="EUR" type="hidden"><input name="weight_unit" id="weight_unit" value="kgs" type="hidden"><input name="item[A][cat]" id="item[A][cat]" value="XDN%s" type="hidden"><input name="item[A][name]" id="item[A][name]" value="Donation for %s" type="hidden"><input name="item[A][quantity]" id="item[A][quantity]" value="1" type="hidden"><input name="item[A][shipping]" id="item[A][shipping]" value="0" type="hidden"><input name="item[A][handling]" id="item[A][handling]" value="0" type="hidden"><input name="item[A][weight]" id="item[A][weight]" value="0" type="hidden"><input name="item[A][tax]" id="item[A][tax]" value="0" type="hidden"><input name="return" id="return" value="http://www.txmodxoops.org/modules/xdonations/success.php" type="hidden"><input name="cancel" id="cancel" value="http://www.txmodxoops.org/modules/xdonations/success.php" type="hidden"></form>',
+            2   => '<input name="op" id="op" value="createinvoice" type="hidden"><input name="plugin" id="plugin" value="donations" type="hidden"><input name="donation" id="donation" value="1" type="hidden"><input name="drawfor" id="drawfor" value="Chronolabs Co-Operative" type="hidden"><input name="drawto" id="drawto" value="%s" type="hidden"><input name="drawto_email" id="drawto_email" value="%s" type="hidden"><input name="key" id="key" value="%s" type="hidden"><input name="currency" id="currency" value="EUR" type="hidden"><input name="weight_unit" id="weight_unit" value="kgs" type="hidden"><input name="item[A][cat]" id="item[A][cat]" value="XDN%s" type="hidden"><input name="item[A][name]" id="item[A][name]" value="Donation for %s" type="hidden"><input name="item[A][quantity]" id="item[A][quantity]" value="1" type="hidden"><input name="item[A][shipping]" id="item[A][shipping]" value="0" type="hidden"><input name="item[A][handling]" id="item[A][handling]" value="0" type="hidden"><input name="item[A][weight]" id="item[A][weight]" value="0" type="hidden"><input name="item[A][tax]" id="item[A][tax]" value="0" type="hidden"><input name="return" id="return" value="https://www.txmodxoops.org/modules/xdonations/success.php" type="hidden"><input name="cancel" id="cancel" value=https:///www.txmodxoops.org/modules/xdonations/success.php" type="hidden"></form>',
             'D' => '',
             3   => '',
             4   => '<!-- Start Form Validation JavaScript //-->

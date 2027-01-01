@@ -34,7 +34,7 @@ use XoopsModules\Wgsimpleacc\Helper;
 if (\file_exists($tcpdf = \XOOPS_ROOT_PATH . '/Frameworks/tcpdf/')) {
     require_once $tcpdf . 'tcpdf.php';
 } else {
-    \redirect_header('transactions.php', 2, \_MA_WGSIMPLEACC_NO_PDF_LIBRARY);
+    \redirect_header('transactions.php', 2, \_MD_WGSIMPLEACC_NO_PDF_LIBRARY);
 }
 
 // Permissions
@@ -93,7 +93,7 @@ function execute_output ($template, $outParams)
     if (\file_exists($tcpdf = \XOOPS_ROOT_PATH . '/Frameworks/tcpdf/')) {
         require_once $tcpdf . 'tcpdf.php';
     } else {
-        \redirect_header('transactions.php', 2, \_MA_WGSIMPLEACC_NO_PDF_LIBRARY);
+        \redirect_header('transactions.php', 2, \_MD_WGSIMPLEACC_NO_PDF_LIBRARY);
     }
     require_once $tcpdf . 'config/tcpdf_config.php';
 
@@ -106,16 +106,16 @@ function execute_output ($template, $outParams)
 
     $pdfData = [];
     // Read data from table and create pdfData
-    $pdfData['date'] = $outParams['date'];
+    //$pdfData['date'] = $outParams['date'];
     $pdfData['author'] = $outParams['submitter'];
-    $pdfData['title'] = \strip_tags($myts->undoHtmlSpecialChars($title));
+    //$pdfData['title'] = \strip_tags($myts->undoHtmlSpecialChars($title));
     $pdfData['content'] = $myts->undoHtmlSpecialChars($template['body']);
     $pdfData['fontname'] = PDF_FONT_NAME_MAIN;
     $pdfData['fontsize'] = PDF_FONT_SIZE_MAIN;
 
     // Get Config
     $pdfData['creator'] = $GLOBALS['xoopsConfig']['sitename'];
-    $pdfData['subject'] = $GLOBALS['xoopsConfig']['slogan'];
+    //$pdfData['subject'] = $GLOBALS['xoopsConfig']['slogan'];
     $pdfData['keywords'] = $helper->getConfig('keywords');
 
     // Defines

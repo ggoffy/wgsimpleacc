@@ -21,6 +21,8 @@ namespace XoopsModules\Wgsimpleacc;
  * @author         Goffy - XOOPS Development Team - Email:<webmaster@wedega.com> - Website:<https://xoops.wedega.com>
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgsimpleacc;
 
 
@@ -53,7 +55,7 @@ class CurrenciesHandler extends \XoopsPersistableObjectHandler
      * retrieve a field
      *
      * @param int $id field id
-     * @param null fields
+     * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
     public function get($id = null, $fields = null)
@@ -137,7 +139,7 @@ class CurrenciesHandler extends \XoopsPersistableObjectHandler
 
         // reset all
         $strSQL = 'UPDATE ' . $GLOBALS['xoopsDB']->prefix('wgsimpleacc_currencies') . ' SET ' . $GLOBALS['xoopsDB']->prefix('wgsimpleacc_currencies') . '.cur_primary = 0';
-        $GLOBALS['xoopsDB']->queryF($strSQL);
+        $GLOBALS['xoopsDB']->exec($strSQL);
         // Set Vars
         $currenciesObj->setVar('cue_primary', 1);
         // Insert Data

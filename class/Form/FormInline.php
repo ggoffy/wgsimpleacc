@@ -22,12 +22,14 @@ namespace XoopsModules\Wgsimpleacc\Form;
 
 use XoopsSimpleForm;
 
-\defined('\XOOPS_ROOT_PATH') || exit('Restricted access');
+\defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
 /**
  * base class
  */
 \xoops_load('XoopsForm');
+
+\xoops_load('XoopsFormLoader');
 
 /**
  * Form that will output as a simple HTML form with minimum formatting

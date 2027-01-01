@@ -19,7 +19,9 @@ namespace XoopsModules\Wgsimpleacc;
  * @since
  * @author       Goffy - XOOPS Development Team
  */
-//\defined('\XOOPS_ROOT_PATH') || die('Restricted access');
+//\defined('XOOPS_ROOT_PATH') || die('Restricted access');
+
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
 /**
  * Class Helper
@@ -67,6 +69,7 @@ class Helper extends \Xmf\Module\Helper
      * @param string $name name of handler to load
      *
      * @return bool|\XoopsObjectHandler|\XoopsPersistableObjectHandler
+     * @throws \Exception
      */
     public function getHandler($name)
     {

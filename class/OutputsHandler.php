@@ -21,6 +21,8 @@ namespace XoopsModules\Wgsimpleacc;
  * @author         Goffy - XOOPS Development Team - Email:<webmaster@wedega.com> - Website:<https://xoops.wedega.com>
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgsimpleacc;
 
 
@@ -51,7 +53,7 @@ class OutputsHandler extends \XoopsPersistableObjectHandler
         }
         // Get Theme Form
         \xoops_load('XoopsFormLoader');
-        $form = new \XoopsThemeForm(\_MA_WGSIMPLEACC_BALANCES_OUT_SELECT, 'formBalSelect', $action, 'post', true);
+        $form = new \XoopsThemeForm(\_MD_WGSIMPLEACC_BALANCES_OUT_SELECT, 'formBalSelect', $action, 'post', true);
         $form->setExtra('enctype="multipart/form-data"');
 
         $checkboxList = "<ul class='wgsa-checkboxlist'>\n";
@@ -64,6 +66,9 @@ class OutputsHandler extends \XoopsPersistableObjectHandler
         $sql .= $GLOBALS['xoopsDB']->prefix('wgsimpleacc_balances') . '.bal_submitter ';
         $sql .= 'ORDER BY ' . $GLOBALS['xoopsDB']->prefix('wgsimpleacc_balances') . '.bal_datecreated DESC;';
         $result = $GLOBALS['xoopsDB']->query($sql);
+        if (!$GLOBALS['xoopsDB']->isResultSet($result) || !$result instanceof \mysqli_result) {
+            throw new \RuntimeException('Database query in getFormBalancesSelect failed');
+        }
         while (list($balFrom, $balTo, $balAmountStart, $balAmountEnd, $balStatus, $balDatecreated, $balSubmitter) = $GLOBALS['xoopsDB']->fetchRow($result)) {
             $checkboxList .= '<li><input type="checkbox" />';
             $checkboxList .= '<span class="wgsa-input-label">' . date(\_SHORTDATESTRING, $balFrom) . ' - ' . date(\_SHORTDATESTRING, $balTo) .'</span>';
@@ -86,24 +91,24 @@ class OutputsHandler extends \XoopsPersistableObjectHandler
             unset($crBalancesSub);
         }
         $checkboxList .= '</ul>';
-        $form->addElement(new \XoopsFormLabel(\_MA_WGSIMPLEACC_BALANCES_OUT_SELECT, $checkboxList, 'labelBalids'));
+        $form->addElement(new \XoopsFormLabel(\_MD_WGSIMPLEACC_BALANCES_OUT_SELECT, $checkboxList, 'labelBalids'));
 
-        $balLevelDetails = new \XoopsFormElementTray(\_MA_WGSIMPLEACC_BALANCES_OUT_LEVEL,'<br>');
-        $levelAllocations = new \XoopsFormSelect(\_MA_WGSIMPLEACC_BALANCES_OUT_LEVEL_ALLOC, 'level_alloc', $helper->getConfig('balance_level_alloc'));
-        $levelAllocations->addOption(Constants::BALANCES_OUT_LEVEL_SKIP, \_MA_WGSIMPLEACC_BALANCES_OUT_LEVEL_SKIP);
-        $levelAllocations->addOption(Constants::BALANCES_OUT_LEVEL_ALLOC1, \_MA_WGSIMPLEACC_BALANCES_OUT_LEVEL_ALLOC1);
-        $levelAllocations->addOption(Constants::BALANCES_OUT_LEVEL_ALLOC2, \_MA_WGSIMPLEACC_BALANCES_OUT_LEVEL_ALLOC2);
+        $balLevelDetails = new \XoopsFormElementTray(\_MD_WGSIMPLEACC_BALANCES_OUT_LEVEL,'<br>');
+        $levelAllocations = new \XoopsFormSelect(\_MD_WGSIMPLEACC_BALANCES_OUT_LEVEL_ALLOC, 'level_alloc', $helper->getConfig('balance_level_alloc'));
+        $levelAllocations->addOption(Constants::BALANCES_OUT_LEVEL_SKIP, \_MD_WGSIMPLEACC_BALANCES_OUT_LEVEL_SKIP);
+        $levelAllocations->addOption(Constants::BALANCES_OUT_LEVEL_ALLOC1, \_MD_WGSIMPLEACC_BALANCES_OUT_LEVEL_ALLOC1);
+        $levelAllocations->addOption(Constants::BALANCES_OUT_LEVEL_ALLOC2, \_MD_WGSIMPLEACC_BALANCES_OUT_LEVEL_ALLOC2);
         $balLevelDetails->addElement($levelAllocations);
-        $levelAccounts = new \XoopsFormSelect(\_MA_WGSIMPLEACC_BALANCES_OUT_LEVEL_ACC, 'level_account', $helper->getConfig('balance_level_acc'));
-        $levelAccounts->addOption(Constants::BALANCES_OUT_LEVEL_SKIP, \_MA_WGSIMPLEACC_BALANCES_OUT_LEVEL_SKIP);
-        //$levelAccounts->addOption(Constants::BALANCES_OUT_LEVEL_ACC1, \_MA_WGSIMPLEACC_BALANCES_OUT_LEVEL_ACC1);
-        $levelAccounts->addOption(Constants::BALANCES_OUT_LEVEL_ACC2, \_MA_WGSIMPLEACC_BALANCES_OUT_LEVEL_ACC2);
+        $levelAccounts = new \XoopsFormSelect(\_MD_WGSIMPLEACC_BALANCES_OUT_LEVEL_ACC, 'level_account', $helper->getConfig('balance_level_acc'));
+        $levelAccounts->addOption(Constants::BALANCES_OUT_LEVEL_SKIP, \_MD_WGSIMPLEACC_BALANCES_OUT_LEVEL_SKIP);
+        //$levelAccounts->addOption(Constants::BALANCES_OUT_LEVEL_ACC1, \_MD_WGSIMPLEACC_BALANCES_OUT_LEVEL_ACC1);
+        $levelAccounts->addOption(Constants::BALANCES_OUT_LEVEL_ACC2, \_MD_WGSIMPLEACC_BALANCES_OUT_LEVEL_ACC2);
         $balLevelDetails->addElement($levelAccounts);
 
         $form->addElement($balLevelDetails);
 
         $form->addElement(new \XoopsFormHidden('op', 'bal_output'));
-        $form->addElement(new \XoopsFormButtonTray('', \_MA_WGSIMPLEACC_OUTPUT_BALANCES, 'submit', '', false));
+        $form->addElement(new \XoopsFormButtonTray('', \_MD_WGSIMPLEACC_OUTPUT_BALANCES, 'submit', '', false));
 
         return $form;
     }
@@ -165,6 +170,9 @@ class OutputsHandler extends \XoopsPersistableObjectHandler
         $sql .= 'GROUP BY ' . $xoopsDB->prefix('wgsimpleacc_transactions') . '.tra_accid ';
         $sql .= 'ORDER BY ' . $xoopsDB->prefix('wgsimpleacc_transactions') . '.tra_accid;';
         $result = $xoopsDB->query($sql);
+        if (!$xoopsDB->isResultSet($result) || !$result instanceof \mysqli_result) {
+            throw new \RuntimeException('Database query in getListAccountsValues failed');
+        }
         while (list($balAccid, $sumIn, $sumOut) = $xoopsDB->fetchRow($result)) {
             $accountsObj = $accountsHandler->get($balAccid);
             $accName = $accountsObj->getVar('acc_key') . ' - ' . $accountsObj->getVar('acc_name');
@@ -219,6 +227,9 @@ class OutputsHandler extends \XoopsPersistableObjectHandler
         $sql .= 'GROUP BY ' . $xoopsDB->prefix('wgsimpleacc_transactions') . '.tra_allid ';
         $sql .= 'ORDER BY ' . $xoopsDB->prefix('wgsimpleacc_transactions') . '.tra_allid;';
         $result = $xoopsDB->query($sql);
+        if (!$xoopsDB->isResultSet($result) || !$result instanceof \mysqli_result) {
+            throw new \RuntimeException('Database query in getListAllocationsValues failed');
+        }
         while (list($balAllid, $sumIn, $sumOut) = $xoopsDB->fetchRow($result)) {
             $allocationsObj = $allocationsHandler->get($balAllid);
             $amountTotal = ($sumIn - $sumOut);

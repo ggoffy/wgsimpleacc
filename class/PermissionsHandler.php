@@ -26,7 +26,7 @@ namespace XoopsModules\Wgsimpleacc;
 use XoopsModules\Wgsimpleacc;
 use XoopsModules\Wgsimpleacc\Constants;
 
-\defined('\XOOPS_ROOT_PATH') || die('Restricted access');
+\defined('XOOPS_ROOT_PATH') || die('Restricted access');
 
 /**
  * Class Object PermissionsHandler
@@ -728,7 +728,7 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
     /**
      * @public function getPermFileDirSubmit
      * returns right for submit files to file dir
-     * @param null
+     *
      * @return bool
      */
     public function getPermFileDirSubmit()

@@ -28,7 +28,7 @@ include \XOOPS_ROOT_PATH . '/modules/' . $moduleDirName . '/preloads/autoloader.
 $modversion = [
     'name'                => \_MI_WGSIMPLEACC_NAME,
     'version'             => '1.3.4',
-    'module_status'       => 'RC1',
+    'module_status'       => 'Final',
     'description'         => \_MI_WGSIMPLEACC_DESC,
     'author'              => 'Goffy - XOOPS Development Team',
     'author_mail'         => 'webmaster@wedega.com',
@@ -36,17 +36,17 @@ $modversion = [
     'author_website_name' => 'XOOPS on Wedega',
     'credits'             => 'Goffy - XOOPS Development Team',
     'license'             => 'GPL 2.0 or later',
-    'license_url'         => 'http://www.gnu.org/licenses/gpl-3.0.en.html',
+    'license_url'         => 'https://www.gnu.org/licenses/gpl-3.0.en.html',
     'help'                => 'page=help',
     'release_info'        => 'release_info',
     'release_file'        => \XOOPS_URL . '/modules/wgsimpleacc/docs/release_info file',
-    'release_date'        => '2025/09/25', // format: yyyy/mm/dd
+    'release_date'        => '2026/05/17', // format: yyyy/mm/dd
     'manual'              => 'link to manual file',
     'manual_file'         => \XOOPS_URL . '/modules/wgsimpleacc/docs/install.txt',
     'min_php'             => '8.1',
     'min_xoops'           => '2.5.11 Stable',
     'min_admin'           => '1.2',
-    'min_db'              => ['mysql' => '5.5', 'mysqli' => '5.5'],
+    'min_db'              => ['mysql' => '5.7.8'],
     'image'               => 'assets/images/logoModule.png',
     'dirname'             => \basename(__DIR__),
     'dirmoduleadmin'      => 'Frameworks/moduleclasses/moduleadmin',
@@ -60,7 +60,7 @@ $modversion = [
     'support_name'        => 'Support Forum',
     'module_website_url'  => 'www.xoops.org',
     'module_website_name' => 'XOOPS Project',
-    'release'             => '25.09.2025',
+    'release'             => '17.05.2026',
     'system_menu'         => 1,
     'hasAdmin'            => 1,
     'hasMain'             => 1,
@@ -127,8 +127,6 @@ $modversion['templates'] = [
     ['file' => 'wgsimpleacc_transactions_list.tpl', 'description' => ''],
     ['file' => 'wgsimpleacc_transactions_hist.tpl', 'description' => ''],
     ['file' => 'wgsimpleacc_transactions_item.tpl', 'description' => ''],
-    ['file' => 'wgsimpleacc_transactions_pdf.tpl', 'description' => ''],
-    ['file' => 'wgsimpleacc_transactions_print.tpl', 'description' => ''],
     ['file' => 'wgsimpleacc_clients.tpl', 'description' => ''],
     ['file' => 'wgsimpleacc_clients_list.tpl', 'description' => ''],
     ['file' => 'wgsimpleacc_clients_item.tpl', 'description' => ''],
@@ -251,6 +249,7 @@ require_once __DIR__ . '/include/xoops_version.inc.php';
 $iniPostMaxSize       = wgsimpleaccReturnBytes(\ini_get('post_max_size'));
 $iniUploadMaxFileSize = wgsimpleaccReturnBytes(\ini_get('upload_max_filesize'));
 $maxSize              = min($iniPostMaxSize, $iniUploadMaxFileSize);
+$increment = 1;
 if ($maxSize > 10000 * 1048576) {
     $increment = 500;
 }
@@ -271,12 +270,6 @@ if ($maxSize <= 500 * 1048576) {
 }
 if ($maxSize <= 100 * 1048576) {
     $increment = 2;
-}
-if ($maxSize <= 50 * 1048576) {
-    $increment = 1;
-}
-if ($maxSize <= 25 * 1048576) {
-    $increment = 0.5;
 }
 $optionMaxsize = [];
 $i = $increment;
@@ -387,8 +380,8 @@ $modversion['config'][] = [
 // Make Sample button visible?
 $modversion['config'][] = [
     'name'        => 'displaySampleButton',
-    'title'       => 'CO_' . $moduleDirNameUpper . '_' . 'SHOW_SAMPLE_BUTTON',
-    'description' => 'CO_' . $moduleDirNameUpper . '_' . 'SHOW_SAMPLE_BUTTON_DESC',
+    'title'       => '_CO_WGSIMPLEACC_SHOW_SAMPLE_BUTTON',
+    'description' => '_CO_WGSIMPLEACC_SHOW_SAMPLE_BUTTON_DESC',
     'formtype'    => 'yesno',
     'valuetype'   => 'int',
     'default'     => 1,
@@ -396,8 +389,8 @@ $modversion['config'][] = [
 // show startmin navigation
 $modversion['config'][] = [
     'name'        => 'displayStartminNav',
-    'title'       => '\_MI_WGFILEMANAGER_SHOW_STARTMIN_NAV',
-    'description' => '\_MI_WGFILEMANAGER_SHOW_STARTMIN_NAV_DESC',
+    'title'       => '_MI_WGFILEMANAGER_SHOW_STARTMIN_NAV',
+    'description' => '_MI_WGFILEMANAGER_SHOW_STARTMIN_NAV_DESC',
     'formtype'    => 'select',
     'valuetype'   => 'text',
     'default'     => 'none',

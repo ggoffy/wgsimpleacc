@@ -21,13 +21,11 @@
  * @license        GPL 2.0 or later
  */
 
-use XoopsModules\Wgsimpleacc;
-use XoopsModules\Wgsimpleacc\Common\ {
-    Configurator,
-    Migrate,
-    MigrateHelper
-};
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
+use XoopsModules\Wgsimpleacc;
+use XoopsModules\Wgsimpleacc\Common\MigrateHelper;
+use Xmf\Database\Migrate;
 /**
  * @param      $module
  * @param null $prev_version
@@ -51,8 +49,7 @@ function xoops_module_update_wgsimpleacc($module, $prev_version = null)
     xoops_module_install_wgsimpleacc($module);
 
     // update DB corresponding to sql/mysql.sql
-    $configurator = new Configurator();
-    $migrate = new Migrate($configurator);
+    $migrate = new Migrate($moduleDirName);
 
     $fileSql = \XOOPS_ROOT_PATH . '/modules/' . $moduleDirName . '/sql/mysql.sql';
     // ToDo: add function setDefinitionFile to .\class\libraries\vendor\xoops\xmf\src\Database\Migrate.php
@@ -85,6 +82,13 @@ function xoops_module_update_wgsimpleacc($module, $prev_version = null)
     if (!empty($errors)) {
         print_r($errors);
         return false;
+    }
+    // remove temporary files again
+    if (file_exists($fileYaml)) {
+        unlink($fileYaml);
+    }
+    if (file_exists($fileYaml2)) {
+        unlink($fileYaml2);
     }
 
     return true;

@@ -12,17 +12,17 @@
 /**
  * wgSimpleAcc module for xoops
  *
- * @copyright      2020 XOOPS Project (https://xooops.org)
+ * @copyright      2026 XOOPS Project (https://xooops.org)
  * @license        GPL 2.0 or later
  * @package        wgsimpleacc
  * @author         Goffy - XOOPS Development Team - Email:<webmaster@wedega.com> - Website:<https://xoops.wedega.com>
  */
 
 
-use XoopsModules\Wgsimpleacc\Common;
+use Xoops\ModuleTools\Common;
 
 require_once \dirname(__DIR__) . '/preloads/autoloader.php';
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 
 // Template Index
 $templateMain = 'wgsimpleacc_admin_index.tpl';
@@ -61,7 +61,7 @@ $adminObject->addInfoBoxLine(\sprintf( '<label>' . \_AM_WGSIMPLEACC_THEREARE_OUT
 $adminObject->addInfoBoxLine(\sprintf( '<label>' . \_AM_WGSIMPLEACC_THEREARE_CLIENTS . '</label>', $countClients));
 $adminObject->addInfoBoxLine(\sprintf( '<label>' . \_AM_WGSIMPLEACC_THEREARE_PROCESSING . '</label>', $countProcessings));
 // Upload Folders
-$configurator = new Common\Configurator();
+$configurator = new Common\Configurator($helper->path());
 if ($configurator->uploadFolders && \is_array($configurator->uploadFolders)) {
     foreach (\array_keys($configurator->uploadFolders) as $i) {
         $folder[] = $configurator->uploadFolders[$i];
@@ -81,16 +81,16 @@ $adminObject->addConfigBoxLine('wgphpoffice', 'module');
 */
 
 // Render Index
-$GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('index.php'));
+$GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('index.php'));
 // Test Data
 if ($helper->getConfig('displaySampleButton')) {
     \xoops_loadLanguage('admin/modulesadmin', 'system');
     require_once \dirname(__DIR__) . '/testdata/index.php';
-    $adminObject->addItemButton(\constant('CO_' . $moduleDirNameUpper . '_ADD_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=load');
-    $adminObject->addItemButton(\constant('CO_' . $moduleDirNameUpper . '_SAVE_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=save');
-//    $adminObject->addItemButton(\constant('CO_' . $moduleDirNameUpper . '_EXPORT_SCHEMA'), '__DIR__ . /../../testdata/index.php?op=exportschema', 'add');
-    $adminObject->displayButton('left');
+    $adminObject->addItemButton(\constant('_CO_WGSIMPLEACC_ADD_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=load');
+    $adminObject->addItemButton(\constant('_CO_WGSIMPLEACC_SAVE_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=save');
+//    $adminObject->addItemButton(\constant('_CO_WGSIMPLEACC_EXPORT_SCHEMA'), '__DIR__ . /../../testdata/index.php?op=exportschema', 'add');
+    $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
 }
-$GLOBALS['xoopsTpl']->assign('index', $adminObject->displayIndex());
+$GLOBALS['xoopsTpl']->assign('index', $adminObject->renderIndex());
 // End Test Data
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

@@ -17,7 +17,7 @@ namespace XoopsModules\Wgsimpleacc;
  * @license      GNU GPL 2 or later (http://www.gnu.org/licenses/gpl-2.0.html)
  * @author       Goffy - XOOPS Development Team
  */
-//\defined('\XOOPS_ROOT_PATH') || die('Restricted access');
+//\defined('XOOPS_ROOT_PATH') || die('Restricted access');
 
 /**
  * Class Wgmenu
@@ -41,134 +41,134 @@ class Wgmenu
         $helper->loadLanguage('common');
 
         $items = [];
-        $items[$subcount]['name']  = \_MA_WGSIMPLEACC_DASHBOARD;
+        $items[$subcount]['name']  = \_MD_WGSIMPLEACC_DASHBOARD;
         $items[$subcount]['url'] =  'index.php';
 
         $permissionsHandler = $helper->getHandler('Permissions');
         if ($permissionsHandler->getPermTransactionsView()) {
             $subcount++;
-            $items[$subcount]['name']  = \_MA_WGSIMPLEACC_TRANSACTIONS_LIST;
+            $items[$subcount]['name']  = \_MD_WGSIMPLEACC_TRANSACTIONS_LIST;
             $items[$subcount]['url'] =  'transactions.php?op=list';
             if ($permissionsHandler->getPermTransactionsSubmit()) {
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_TRANSACTION_SUBMIT_INCOME;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_TRANSACTION_SUBMIT_INCOME;
                 $items[$subcount]['url'] =  'transactions.php?op=new&tra_type=3';
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_TRANSACTION_SUBMIT_EXPENSE;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_TRANSACTION_SUBMIT_EXPENSE;
                 $items[$subcount]['url'] =  'transactions.php?op=new&tra_type=2';
                 if ($permissionsHandler->getPermTransactionsApprove()) {
                     $subcount++;
-                    $items[$subcount]['name']  = \_MA_WGSIMPLEACC_TRAHISTORY_DELETED;
+                    $items[$subcount]['name']  = \_MD_WGSIMPLEACC_TRAHISTORY_DELETED;
                     $items[$subcount]['url'] =  'transactions.php?op=listhist';
                 }
             }
         }
         if ($permissionsHandler->getPermClientsView() && $helper->getConfig('use_clients')) {
             $subcount++;
-            $items[$subcount]['name']  = \_MA_WGSIMPLEACC_CLIENTS_LIST;
+            $items[$subcount]['name']  = \_MD_WGSIMPLEACC_CLIENTS_LIST;
             $items[$subcount]['url'] =  'clients.php?op=list';
             if ($permissionsHandler->getPermClientsSubmit()) {
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_CLIENT_SUBMIT;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_CLIENT_SUBMIT;
                 $items[$subcount]['url'] =  'clients.php?op=new';
             }
         }
         if ($permissionsHandler->getPermAllocationsView()) {
             $subcount++;
-            $items[$subcount]['name']  = \_MA_WGSIMPLEACC_ALLOCATIONS_LIST;
+            $items[$subcount]['name']  = \_MD_WGSIMPLEACC_ALLOCATIONS_LIST;
             $items[$subcount]['url'] =  'allocations.php?op=list';
             if ($permissionsHandler->getPermAllocationsSubmit()) {
-                if ((bool)$helper->getConfig('use_cascadingacc')) {
+                if ($helper->getConfig('use_cascadingacc')) {
                     $subcount++;
-                    $items[$subcount]['name']  = \_MA_WGSIMPLEACC_ALLOCATION_ACCOUNTS_COMPARE;
+                    $items[$subcount]['name']  = \_MD_WGSIMPLEACC_ALLOCATION_ACCOUNTS_COMPARE;
                     $items[$subcount]['url'] =  'allocations.php?op=compare_accounts';
                 }
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_ALLOCATION_SUBMIT;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_ALLOCATION_SUBMIT;
                 $items[$subcount]['url'] =  'allocations.php?op=new';
             }
         }
         if ($permissionsHandler->getPermAccountsView()) {
             $subcount++;
-            $items[$subcount]['name']  = \_MA_WGSIMPLEACC_ACCOUNTS_LIST;
+            $items[$subcount]['name']  = \_MD_WGSIMPLEACC_ACCOUNTS_LIST;
             $items[$subcount]['url'] =  'accounts.php?op=list';
             if ($permissionsHandler->getPermAccountsSubmit()) {
-                if ((bool)$helper->getConfig('use_cascadingacc')) {
+                if ($helper->getConfig('use_cascadingacc')) {
                     $subcount++;
-                    $items[$subcount]['name']  = \_MA_WGSIMPLEACC_ALLOCATION_ACCOUNTS_COMPARE;
+                    $items[$subcount]['name']  = \_MD_WGSIMPLEACC_ALLOCATION_ACCOUNTS_COMPARE;
                     $items[$subcount]['url'] =  'accounts.php?op=compare_alloc';
                 }
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_ACCOUNT_SUBMIT;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_ACCOUNT_SUBMIT;
                 $items[$subcount]['url'] =  'accounts.php?op=new';
             }
         }
         if ($permissionsHandler->getPermAssetsView()) {
             $subcount++;
-            $items[$subcount]['name']  = \_MA_WGSIMPLEACC_ASSETS_LIST;
+            $items[$subcount]['name']  = \_MD_WGSIMPLEACC_ASSETS_LIST;
             $items[$subcount]['url'] =  'assets.php?op=list';
             if ($permissionsHandler->getPermAssetsSubmit()) {
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_ASSET_SUBMIT;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_ASSET_SUBMIT;
                 $items[$subcount]['url'] =  'assets.php?op=new';
             }
         }
         if ($permissionsHandler->getPermTratemplatesView() || $permissionsHandler->getPermOuttemplatesView()) {
             $subcount++;
-            $items[$subcount]['name']  = \_MA_WGSIMPLEACC_TRATEMPLATES_LIST;
+            $items[$subcount]['name']  = \_MD_WGSIMPLEACC_TRATEMPLATES_LIST;
             $items[$subcount]['url'] =  'tratemplates.php?op=list';
             if ($permissionsHandler->getPermTratemplatesSubmit()) {
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_TRATEMPLATE_SUBMIT;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_TRATEMPLATE_SUBMIT;
                 $items[$subcount]['url'] =  'tratemplates.php?op=new';
             }
             $subcount++;
-            $items[$subcount]['name']  = \_MA_WGSIMPLEACC_OUTTEMPLATES_LIST;
+            $items[$subcount]['name']  = \_MD_WGSIMPLEACC_OUTTEMPLATES_LIST;
             $items[$subcount]['url'] =  'outtemplates.php?op=list';
             if ($permissionsHandler->getPermOuttemplatesSubmit()) {
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_OUTTEMPLATE_SUBMIT;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_OUTTEMPLATE_SUBMIT;
                 $items[$subcount]['url'] =  'outtemplates.php?op=new';
             }
         }
         if ($permissionsHandler->getPermBalancesView()) {
             $subcount++;
-            $items[$subcount]['name']  = \_MA_WGSIMPLEACC_BALANCES_LIST;
+            $items[$subcount]['name']  = \_MD_WGSIMPLEACC_BALANCES_LIST;
             $items[$subcount]['url'] =  'balances.php?op=list';
             if ($permissionsHandler->getPermBalancesSubmit()) {
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_BALANCE_SUBMIT;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_BALANCE_SUBMIT;
                 $items[$subcount]['url'] =  'balances.php?op=new';
             }
         }
         if ($permissionsHandler->getPermGlobalView()) {
             if ($permissionsHandler->getPermTransactionsView()) {
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_STATISTICS . ' ' . \_MA_WGSIMPLEACC_ALLOCATIONS;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_STATISTICS . ' ' . \_MD_WGSIMPLEACC_ALLOCATIONS;
                 $items[$subcount]['url'] =  'statistics.php?op=allocations';
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_STATISTICS . ' ' . \_MA_WGSIMPLEACC_ASSETS;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_STATISTICS . ' ' . \_MD_WGSIMPLEACC_ASSETS;
                 $items[$subcount]['url'] =  'statistics.php?op=assets';
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_STATISTICS . ' ' . \_MA_WGSIMPLEACC_ACCOUNTS_LINECHART;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_STATISTICS . ' ' . \_MD_WGSIMPLEACC_ACCOUNTS_LINECHART;
                 $items[$subcount]['url'] =  'statistics.php?op=accounts';
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_STATISTICS . ' ' . \_MA_WGSIMPLEACC_ACCOUNTS_BARCHART;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_STATISTICS . ' ' . \_MD_WGSIMPLEACC_ACCOUNTS_BARCHART;
                 $items[$subcount]['url'] =  'statistics.php?op=hbar_accounts';
             }
             if ($permissionsHandler->getPermBalancesView()) {
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_STATISTICS . ' ' . \_MA_WGSIMPLEACC_BALANCES;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_STATISTICS . ' ' . \_MD_WGSIMPLEACC_BALANCES;
                 $items[$subcount]['url'] =  'statistics.php?op=balances';
             }
         }
         if ($permissionsHandler->getPermFileDirView()) {
             $subcount++;
-            $items[$subcount]['name']  = \_MA_WGSIMPLEACC_FILES_LIST;
+            $items[$subcount]['name']  = \_MD_WGSIMPLEACC_FILES_LIST;
             $items[$subcount]['url'] =  'files.php?op=list';
             if ($permissionsHandler->getPermFileDirSubmit()) {
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_FILE_ADD;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_FILE_ADD;
                 $items[$subcount]['url'] =  'files.php?op=filedir_new';
             }
         }
@@ -176,12 +176,12 @@ class Wgmenu
             $nav_items2 = [];
             if ($permissionsHandler->getPermTransactionsView()) {
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_OUTPUTS . ' ' . \_MA_WGSIMPLEACC_TRANSACTIONS_LIST;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_OUTPUTS . ' ' . \_MD_WGSIMPLEACC_TRANSACTIONS_LIST;
                 $items[$subcount]['url'] =  'outputs.php?op=transactions';
             }
             if ($permissionsHandler->getPermBalancesView()) {
                 $subcount++;
-                $items[$subcount]['name']  = \_MA_WGSIMPLEACC_OUTPUTS . ' ' . \_MA_WGSIMPLEACC_BALANCES;
+                $items[$subcount]['name']  = \_MD_WGSIMPLEACC_OUTPUTS . ' ' . \_MD_WGSIMPLEACC_BALANCES;
                 $items[$subcount]['url'] =  'outputs.php?op=balances';
             }
         }
@@ -208,136 +208,136 @@ class Wgmenu
 
         /*read navbar items related to perms of current user*/
         $nav_items1 = [];
-        $nav_items1[] = ['href' => 'index.php', 'aclass' => 'active', 'icon' => '<i class="fa fa-dashboard fa-tachometer-alt fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_DASHBOARD];
+        $nav_items1[] = ['href' => 'index.php', 'aclass' => 'active', 'icon' => '<i class="fa fa-dashboard fa-tachometer-alt fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_DASHBOARD];
         if ($permissionsHandler->getPermTransactionsView()) {
             $nav_items2 = [];
             if ($permissionsHandler->getPermTransactionsSubmit()) {
-                $nav_items2[] = ['href' => 'transactions.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_TRANSACTIONS_LIST, 'sub_items3' => []];
-                $nav_items2[] = ['href' => 'transactions.php?op=new&tra_type=3', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_TRANSACTION_SUBMIT_INCOME, 'sub_items3' => []];
-                $nav_items2[] = ['href' => 'transactions.php?op=new&tra_type=2', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_TRANSACTION_SUBMIT_EXPENSE, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'transactions.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_TRANSACTIONS_LIST, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'transactions.php?op=new&tra_type=3', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_TRANSACTION_SUBMIT_INCOME, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'transactions.php?op=new&tra_type=2', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_TRANSACTION_SUBMIT_EXPENSE, 'sub_items3' => []];
                 if ($permissionsHandler->getPermTransactionsApprove()) {
-                    $nav_items2[] = ['href' => 'transactions.php?op=listhist', 'icon' => '<i class="fa fa-trash fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_TRAHISTORY_DELETED, 'sub_items3' => []];
+                    $nav_items2[] = ['href' => 'transactions.php?op=listhist', 'icon' => '<i class="fa fa-trash fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_TRAHISTORY_DELETED, 'sub_items3' => []];
                 }
-                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-money fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_TRANSACTIONS, 'sub_items2' => $nav_items2];
+                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-money fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_TRANSACTIONS, 'sub_items2' => $nav_items2];
             } else {
-                $nav_items1[] = ['href' => 'transactions.php', 'icon' => '<i class="fa fa-money fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_TRANSACTIONS_LIST];
+                $nav_items1[] = ['href' => 'transactions.php', 'icon' => '<i class="fa fa-money fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_TRANSACTIONS_LIST];
             }
         }
 
         if ($permissionsHandler->getPermClientsView() && $helper->getConfig('use_clients')) {
             $nav_items2 = [];
             if ($permissionsHandler->getPermClientsSubmit()) {
-                $nav_items2[] = ['href' => 'clients.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_CLIENTS_LIST, 'sub_items3' => []];
-                $nav_items2[] = ['href' => 'clients.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_CLIENT_SUBMIT, 'sub_items3' => []];
-                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-users fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_CLIENTS, 'sub_items2' => $nav_items2];
+                $nav_items2[] = ['href' => 'clients.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_CLIENTS_LIST, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'clients.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_CLIENT_SUBMIT, 'sub_items3' => []];
+                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-users fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_CLIENTS, 'sub_items2' => $nav_items2];
             } else {
-                $nav_items1[] = ['href' => 'clients.php', 'icon' => '<i class="fa fa-users fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_CLIENTS_LIST];
+                $nav_items1[] = ['href' => 'clients.php', 'icon' => '<i class="fa fa-users fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_CLIENTS_LIST];
             }
         }
         if ($permissionsHandler->getPermAllocationsView()) {
             $nav_items2 = [];
             if ($permissionsHandler->getPermAllocationsSubmit()) {
-                $nav_items2[] = ['href' => 'allocations.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ALLOCATIONS_LIST, 'sub_items3' => []];
-                if ((bool)$helper->getConfig('use_cascadingacc')) {
-                    $nav_items2[] = ['href' => 'allocations.php?op=compare_accounts', 'icon' => '<i class="fa fa-link fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ALLOCATION_ACCOUNTS_COMPARE, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'allocations.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ALLOCATIONS_LIST, 'sub_items3' => []];
+                if ($helper->getConfig('use_cascadingacc')) {
+                    $nav_items2[] = ['href' => 'allocations.php?op=compare_accounts', 'icon' => '<i class="fa fa-link fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ALLOCATION_ACCOUNTS_COMPARE, 'sub_items3' => []];
                 }
-                $nav_items2[] = ['href' => 'allocations.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ALLOCATION_SUBMIT, 'sub_items3' => []];
-                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-sitemap fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ALLOCATIONS, 'sub_items2' => $nav_items2];
+                $nav_items2[] = ['href' => 'allocations.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ALLOCATION_SUBMIT, 'sub_items3' => []];
+                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-sitemap fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ALLOCATIONS, 'sub_items2' => $nav_items2];
             } else {
-                $nav_items1[] = ['href' => 'allocations.php', 'icon' => '<i class="fa fa-sitemap fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ALLOCATIONS_LIST];
+                $nav_items1[] = ['href' => 'allocations.php', 'icon' => '<i class="fa fa-sitemap fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ALLOCATIONS_LIST];
             }
         }
         if ($permissionsHandler->getPermAccountsView()) {
             $nav_items2 = [];
             if ($permissionsHandler->getPermAccountsSubmit()) {
-                $nav_items2[] = ['href' => 'accounts.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ACCOUNTS_LIST, 'sub_items3' => []];
-                if ((bool)$helper->getConfig('use_cascadingacc')) {
-                    $nav_items2[] = ['href' => 'accounts.php?op=compare_alloc', 'icon' => '<i class="fa fa-link fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ALLOCATION_ACCOUNTS_COMPARE, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'accounts.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ACCOUNTS_LIST, 'sub_items3' => []];
+                if ($helper->getConfig('use_cascadingacc')) {
+                    $nav_items2[] = ['href' => 'accounts.php?op=compare_alloc', 'icon' => '<i class="fa fa-link fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ALLOCATION_ACCOUNTS_COMPARE, 'sub_items3' => []];
                 }
-                $nav_items2[] = ['href' => 'accounts.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ACCOUNT_SUBMIT, 'sub_items3' => []];
-                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-table fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ACCOUNTS, 'sub_items2' => $nav_items2];
+                $nav_items2[] = ['href' => 'accounts.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ACCOUNT_SUBMIT, 'sub_items3' => []];
+                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-table fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ACCOUNTS, 'sub_items2' => $nav_items2];
             } else {
-                $nav_items1[] = ['href' => 'accounts.php', 'icon' => '<i class="fa fa-table fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ACCOUNTS_LIST];
+                $nav_items1[] = ['href' => 'accounts.php', 'icon' => '<i class="fa fa-table fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ACCOUNTS_LIST];
             }
         }
         if ($permissionsHandler->getPermAssetsView()) {
             $nav_items2 = [];
             if ($permissionsHandler->getPermAssetsSubmit()) {
-                $nav_items2[] = ['href' => 'assets.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ASSETS_LIST, 'sub_items3' => []];
-                $nav_items2[] = ['href' => 'assets.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ASSET_SUBMIT, 'sub_items3' => []];
-                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-credit-card fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ASSETS, 'sub_items2' => $nav_items2];
+                $nav_items2[] = ['href' => 'assets.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ASSETS_LIST, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'assets.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ASSET_SUBMIT, 'sub_items3' => []];
+                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-credit-card fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ASSETS, 'sub_items2' => $nav_items2];
             } else {
-                $nav_items1[] = ['href' => 'assets.php', 'icon' => '<i class="fa fa-credit-card fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ASSETS_LIST];
+                $nav_items1[] = ['href' => 'assets.php', 'icon' => '<i class="fa fa-credit-card fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ASSETS_LIST];
             }
         }
         if ($permissionsHandler->getPermTratemplatesView() || $permissionsHandler->getPermOuttemplatesView()) {
             $nav_items2 = [];
             $nav_items3 = [];
             if ($permissionsHandler->getPermTratemplatesSubmit()) {
-                $nav_items3[] = ['href' => 'tratemplates.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_TRATEMPLATES_LIST, 'sub_items4' => []];
-                $nav_items3[] = ['href' => 'tratemplates.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_TRATEMPLATE_SUBMIT, 'sub_items4' => []];
-                $nav_items2[] = ['href' => '#', 'icon' => '<i class="fa fa-paste fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_TRATEMPLATES, 'sub_items3' => $nav_items3];
+                $nav_items3[] = ['href' => 'tratemplates.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_TRATEMPLATES_LIST, 'sub_items4' => []];
+                $nav_items3[] = ['href' => 'tratemplates.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_TRATEMPLATE_SUBMIT, 'sub_items4' => []];
+                $nav_items2[] = ['href' => '#', 'icon' => '<i class="fa fa-paste fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_TRATEMPLATES, 'sub_items3' => $nav_items3];
             } else {
-                $nav_items2[] = ['href' => 'tratemplates.php', 'icon' => '<i class="fa fa-paste fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_TRATEMPLATES, 'sub_items3' => $nav_items3];
+                $nav_items2[] = ['href' => 'tratemplates.php', 'icon' => '<i class="fa fa-paste fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_TRATEMPLATES, 'sub_items3' => $nav_items3];
             }
             $nav_items3 = [];
             if ($permissionsHandler->getPermOuttemplatesSubmit()) {
-                $nav_items3[] = ['href' => 'outtemplates.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_OUTTEMPLATES_LIST, 'sub_items4' => []];
-                $nav_items3[] = ['href' => 'outtemplates.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_OUTTEMPLATE_SUBMIT, 'sub_items4' => []];
-                $nav_items2[] = ['href' => '#', 'icon' => '<i class="fa fa-paste fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_OUTTEMPLATES, 'sub_items3' => $nav_items3];
+                $nav_items3[] = ['href' => 'outtemplates.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_OUTTEMPLATES_LIST, 'sub_items4' => []];
+                $nav_items3[] = ['href' => 'outtemplates.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_OUTTEMPLATE_SUBMIT, 'sub_items4' => []];
+                $nav_items2[] = ['href' => '#', 'icon' => '<i class="fa fa-paste fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_OUTTEMPLATES, 'sub_items3' => $nav_items3];
             } else {
-                $nav_items2[] = ['href' => 'outtemplates.php', 'icon' => '<i class="fa fa-paste fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_OUTTEMPLATES, 'sub_items3' => $nav_items3];
+                $nav_items2[] = ['href' => 'outtemplates.php', 'icon' => '<i class="fa fa-paste fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_OUTTEMPLATES, 'sub_items3' => $nav_items3];
             }
-            $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-paste fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_TEMPLATES, 'sub_items2' => $nav_items2];
+            $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-paste fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_TEMPLATES, 'sub_items2' => $nav_items2];
         }
         if ($permissionsHandler->getPermBalancesView()) {
             $nav_items2 = [];
             if ($permissionsHandler->getPermBalancesSubmit()) {
-                $nav_items2[] = ['href' => 'balances.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_BALANCES_LIST, 'sub_items3' => []];
-                $nav_items2[] = ['href' => 'balances.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_BALANCE_SUBMIT, 'sub_items3' => []];
-                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-tasks fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_BALANCES, 'sub_items2' => $nav_items2];
+                $nav_items2[] = ['href' => 'balances.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_BALANCES_LIST, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'balances.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_BALANCE_SUBMIT, 'sub_items3' => []];
+                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-tasks fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_BALANCES, 'sub_items2' => $nav_items2];
             } else {
-                $nav_items1[] = ['href' => 'balances.php', 'icon' => '<i class="fa fa-tasks fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_BALANCES_LIST];
+                $nav_items1[] = ['href' => 'balances.php', 'icon' => '<i class="fa fa-tasks fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_BALANCES_LIST];
             }
         }
         if ($permissionsHandler->getPermGlobalView()) {
             $nav_items2 = [];
             $nav_items3 = [];
             if ($permissionsHandler->getPermTransactionsView()) {
-                $nav_items2[] = ['href' => 'statistics.php?op=allocations', 'icon' => '<i class="fa fa-table fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ALLOCATIONS, 'sub_items3' => []];
-                $nav_items2[] = ['href' => 'statistics.php?op=assets', 'icon' => '<i class="fa fa-credit-card fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ASSETS, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'statistics.php?op=allocations', 'icon' => '<i class="fa fa-table fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ALLOCATIONS, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'statistics.php?op=assets', 'icon' => '<i class="fa fa-credit-card fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ASSETS, 'sub_items3' => []];
 
-                $nav_items3[] = ['href' => 'statistics.php?op=accounts', 'icon' => '<i class="fa fa-credit-card fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ACCOUNTS_LINECHART, 'sub_items4' => []];
-                $nav_items3[] = ['href' => 'statistics.php?op=hbar_accounts', 'icon' => '<i class="fa fa-credit-card fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ACCOUNTS_BARCHART, 'sub_items4' => []];
-                $nav_items2[] = ['href' => '#', 'icon' => '<i class="fa fa-credit-card fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_ACCOUNTS, 'sub_items3' => $nav_items3];
+                $nav_items3[] = ['href' => 'statistics.php?op=accounts', 'icon' => '<i class="fa fa-credit-card fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ACCOUNTS_LINECHART, 'sub_items4' => []];
+                $nav_items3[] = ['href' => 'statistics.php?op=hbar_accounts', 'icon' => '<i class="fa fa-credit-card fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ACCOUNTS_BARCHART, 'sub_items4' => []];
+                $nav_items2[] = ['href' => '#', 'icon' => '<i class="fa fa-credit-card fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ACCOUNTS, 'sub_items3' => $nav_items3];
             }
             if ($permissionsHandler->getPermBalancesView()) {
-                $nav_items2[] = ['href' => 'statistics.php?op=balances', 'icon' => '<i class="fa fa-tasks fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_BALANCES, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'statistics.php?op=balances', 'icon' => '<i class="fa fa-tasks fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_BALANCES, 'sub_items3' => []];
             }
             if ($permissionsHandler->getPermTransactionsView() || $permissionsHandler->getPermBalancesView()) {
-                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-bar-chart-o fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_STATISTICS, 'sub_items2' => $nav_items2];
+                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-bar-chart-o fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_STATISTICS, 'sub_items2' => $nav_items2];
             }
         }
         if ($permissionsHandler->getPermFileDirView()) {
             $nav_items2 = [];
             if ($permissionsHandler->getPermFileDirSubmit()) {
-                $nav_items2[] = ['href' => 'files.php?op=filedir_list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_FILES_LIST, 'sub_items3' => []];
-                $nav_items2[] = ['href' => 'files.php?op=filedir_new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_FILE_ADD, 'sub_items3' => []];
-                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-files-o fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_FILES, 'sub_items2' => $nav_items2];
+                $nav_items2[] = ['href' => 'files.php?op=filedir_list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_FILES_LIST, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'files.php?op=filedir_new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_FILE_ADD, 'sub_items3' => []];
+                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-files-o fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_FILES, 'sub_items2' => $nav_items2];
             } else {
-                $nav_items1[] = ['href' => 'files.php?op=filedir_list', 'icon' => '<i class="fa fa-files-o fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_FILES_LIST];
+                $nav_items1[] = ['href' => 'files.php?op=filedir_list', 'icon' => '<i class="fa fa-files-o fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_FILES_LIST];
             }
         }
         if ($permissionsHandler->getPermGlobalView()) {
             $nav_items2 = [];
             if ($permissionsHandler->getPermTransactionsView()) {
-                $nav_items2[] = ['href' => 'outputs.php?op=transactions', 'icon' => '<i class="fa fa-files-o fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_TRANSACTIONS_LIST, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'outputs.php?op=transactions', 'icon' => '<i class="fa fa-files-o fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_TRANSACTIONS_LIST, 'sub_items3' => []];
             }
             if ($permissionsHandler->getPermBalancesView()) {
-                $nav_items2[] = ['href' => 'outputs.php?op=balances', 'icon' => '<i class="fa fa-tasks fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_BALANCES, 'sub_items3' => []];
+                $nav_items2[] = ['href' => 'outputs.php?op=balances', 'icon' => '<i class="fa fa-tasks fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_BALANCES, 'sub_items3' => []];
             }
             if ($permissionsHandler->getPermTransactionsView() || $permissionsHandler->getPermBalancesView()) {
-                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-download fa-fw fa-lg"></i>', 'label' => \_MA_WGSIMPLEACC_OUTPUTS, 'sub_items2' => $nav_items2];
+                $nav_items1[] = ['href' => '#', 'icon' => '<i class="fa fa-download fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_OUTPUTS, 'sub_items2' => $nav_items2];
             }
         }
 

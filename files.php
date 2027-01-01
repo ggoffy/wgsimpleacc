@@ -25,7 +25,7 @@ use XoopsModules\Wgsimpleacc\{
     Common
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 $GLOBALS['xoopsTpl']->assign('template_sub', 'db:wgsimpleacc_files.tpl');
 
@@ -90,6 +90,9 @@ $keywords = [];
 switch ($op) {
     case 'showfile':
         $filesObj = $filesHandler->get($filId);
+        if (!\is_object($filesObj)) {
+            \redirect_header('index.php?op=list', 2, \_MD_WGSIMPLEACC_INVALID_PARAM);
+        }
         $filName = $filesObj->getVar('fil_name');
         $filePath = \XOOPS_ROOT_PATH . '/uploads/wgsimpleacc/files/' . $filName;
         $fileMimetype   = $filesObj->getVar('fil_type');
@@ -127,7 +130,7 @@ switch ($op) {
         $filesObj = $filesHandler->create();
         $form = $filesObj->getFormFiles(0);
         $GLOBALS['xoopsTpl']->assign('formFilesDir', $form->render());
-        $GLOBALS['xoopsTpl']->assign('header_fileslist', \_MA_WGSIMPLEACC_FILES_UPLOAD);
+        $GLOBALS['xoopsTpl']->assign('header_fileslist', \_MD_WGSIMPLEACC_FILES_UPLOAD);
         break;
     case 'filedir_edit':
         // Check permissions
@@ -136,16 +139,19 @@ switch ($op) {
         }
         // Check params
         if (0 == $filId && 'filedir_edit' === $op) {
-            \redirect_header('index.php', 3, \_MA_WGSIMPLEACC_INVALID_PARAM);
+            \redirect_header('index.php', 3, \_MD_WGSIMPLEACC_INVALID_PARAM);
         }
         // Get Form
         $filesObj = $filesHandler->get($filId);
+        if (!\is_object($filesObj)) {
+            \redirect_header('index.php?op=list', 2, \_MD_WGSIMPLEACC_INVALID_PARAM);
+        }
         $form = $filesObj->getFormFilesEdit();
         $GLOBALS['xoopsTpl']->assign('formFilesDir', $form->render());
         break;
     case 'filedir_list':
         $GLOBALS['xoopsTpl']->assign('filedir', true);
-        $GLOBALS['xoopsTpl']->assign('header_fileslist', \_MA_WGSIMPLEACC_FILES_LIST_FILEDIR);
+        $GLOBALS['xoopsTpl']->assign('header_fileslist', \_MD_WGSIMPLEACC_FILES_LIST_FILEDIR);
         $crFiles = new \CriteriaCompo();
         $crFiles->add(new \Criteria('fil_traid', 0));
         $filesCount = $filesHandler->getCount($crFiles);
@@ -165,8 +171,11 @@ switch ($op) {
     case 'show':
         if ($filTraid > 0) {
             $transactionsObj = $transactionsHandler->get($filTraid);
+            if (!\is_object($transactionsObj)) {
+                \redirect_header('index.php?op=list', 2, \_MD_WGSIMPLEACC_INVALID_PARAM);
+            }
             $title = $transactionsObj->getVar('tra_year') . '/' . $transactionsObj->getVar('tra_nb') . ' ' . $transactionsObj->getVar('tra_desc');
-            $GLOBALS['xoopsTpl']->assign('header_fileslist', \str_replace('%t', $title, \_MA_WGSIMPLEACC_FILES_LISTHEADER));
+            $GLOBALS['xoopsTpl']->assign('header_fileslist', \str_replace('%t', $title, \_MD_WGSIMPLEACC_FILES_LISTHEADER));
         } else {
             $GLOBALS['xoopsTpl']->assign('header_fileslist', 'xxxx');
         }
@@ -198,8 +207,11 @@ switch ($op) {
         // show be only called if upload form for a transaction should be shown
         if ($filTraid > 0) {
             $transactionsObj = $transactionsHandler->get($filTraid);
+            if (!\is_object($transactionsObj)) {
+                \redirect_header('index.php?op=list', 2, \_MD_WGSIMPLEACC_INVALID_PARAM);
+            }
             $title = $transactionsObj->getVar('tra_year') . '/' . $transactionsObj->getVar('tra_nb') . ' ' . $transactionsObj->getVar('tra_desc');
-            $GLOBALS['xoopsTpl']->assign('header_fileslist', \str_replace('%t', $title, \_MA_WGSIMPLEACC_FILES_LISTHEADER));
+            $GLOBALS['xoopsTpl']->assign('header_fileslist', \str_replace('%t', $title, \_MD_WGSIMPLEACC_FILES_LISTHEADER));
         } else {
             break;
         }
@@ -243,11 +255,14 @@ switch ($op) {
         }
         if ($filId > 0) {
             $filesObj = $filesHandler->get($filId);
+            if (!\is_object($filesObj)) {
+                \redirect_header('index.php?op=list', 2, \_MD_WGSIMPLEACC_INVALID_PARAM);
+            }
             if ($helper->getConfig('use_filhistories')) {
                 $filesHandler->saveHistoryFiles($filId);
             }
         } else {
-            \redirect_header('index.php', 3, \_MA_WGSIMPLEACC_INVALID_PARAM);
+            \redirect_header('index.php', 3, \_MD_WGSIMPLEACC_INVALID_PARAM);
         }
         $filesObj->setVar('fil_desc', Request::getString('fil_desc'));
         $filesObj->setVar('fil_ip', $_SERVER['REMOTE_ADDR']);
@@ -257,9 +272,9 @@ switch ($op) {
         if ($filesHandler->insert($filesObj)) {
             $filTraid = (int)$filesObj->getVar('fil_traid');
             if ($filTraid > 0) {
-                \redirect_header('files.php?op=list&amp;fil_traid=' . $filTraid . $traOp, 2, \_MA_WGSIMPLEACC_FORM_OK);
+                \redirect_header('files.php?op=list&fil_traid=' . $filTraid . $traOp, 2, \_MD_WGSIMPLEACC_FORM_OK);
             } else {
-                \redirect_header('files.php?op=filedir_list&amp;fil_traid=0', 2, \_MA_WGSIMPLEACC_FORM_OK);
+                \redirect_header('files.php?op=filedir_list&fil_traid=0', 2, \_MD_WGSIMPLEACC_FORM_OK);
             }
         }
         // Get Form Error
@@ -286,6 +301,9 @@ switch ($op) {
         }
         if ($filId > 0) {
             $filesObj = $filesHandler->get($filId);
+            if (!\is_object($filesObj)) {
+                \redirect_header('index.php?op=list', 2, \_MD_WGSIMPLEACC_INVALID_PARAM);
+            }
         } else {
             $filesObj = $filesHandler->create();
         }
@@ -302,11 +320,11 @@ switch ($op) {
             $uploader = new \XoopsMediaUploader(\WGSIMPLEACC_UPLOAD_FILES_PATH . '/',
                 $helper->getConfig('mimetypes_file'),
                 $helper->getConfig('maxsize_file'), null, null);
-            if ($uploader->fetchMedia($_POST['xoops_upload_file'][0])) {
+            $uploadFile = Request::getArray('xoops_upload_file');
+            if ($uploader->fetchMedia($uploadFile[0] ?? '')) {
                 $imgName = \substr($filename, 0, strrpos($filename, '.'));
                 $imgName = \preg_replace('/[^A-Za-z0-9\-]/', '_', $imgName);
                 $uploader->setPrefix($imgName . '_');
-                $uploader->fetchMedia($_POST['xoops_upload_file'][0]);
                 if (!$uploader->upload()) {
                     $uploaderErrors = $uploader->getErrors();
                 } else {
@@ -343,7 +361,7 @@ switch ($op) {
         $filePath = \XOOPS_ROOT_PATH . '/uploads/wgsimpleacc/files/' . $filName;
         if ('' === $filName) {
             if ('' === $uploaderErrors) {
-                $uploaderErrors = \_MA_WGSIMPLEACC_FILES_UPLOAD_ERROR;
+                $uploaderErrors = \_MD_WGSIMPLEACC_FILES_UPLOAD_ERROR;
             }
             \redirect_header('files.php?op=list&fil_traid=' . $filTraid, 5, $uploaderErrors);
         }
@@ -361,9 +379,9 @@ switch ($op) {
                 \redirect_header('files.php?op=edit&fil_id=' . $newFilId, 5, $uploaderErrors);
             } else {
                 if (0 === $filTraid) {
-                    \redirect_header('files.php?op=filedir_list', 2, \_MA_WGSIMPLEACC_FORM_OK);
+                    \redirect_header('files.php?op=filedir_list', 2, \_MD_WGSIMPLEACC_FORM_OK);
                 } else {
-                    \redirect_header('files.php?op=list&amp;fil_traid=' . $filTraid . $traOp, 2, \_MA_WGSIMPLEACC_FORM_OK);
+                    \redirect_header('files.php?op=list&fil_traid=' . $filTraid . $traOp, 2, \_MD_WGSIMPLEACC_FORM_OK);
                 }
             }
         }
@@ -385,10 +403,13 @@ switch ($op) {
         }
         // Check params
         if (0 == $filId) {
-            \redirect_header('index.php', 3, \_MA_WGSIMPLEACC_INVALID_PARAM);
+            \redirect_header('index.php', 3, \_MD_WGSIMPLEACC_INVALID_PARAM);
         }
         // Get Form
         $filesObj = $filesHandler->get($filId);
+        if (!\is_object($filesObj)) {
+            \redirect_header('index.php?op=list', 2, \_MD_WGSIMPLEACC_INVALID_PARAM);
+        }
         $form = $filesObj->getFormFilesEdit($traOp);
         $GLOBALS['xoopsTpl']->assign('formFilesEdit', $form->render());
         break;
@@ -396,29 +417,34 @@ switch ($op) {
     case 'delete':
         // Check params
         if (0 == $filId) {
-            \redirect_header('index.php', 3, \_MA_WGSIMPLEACC_INVALID_PARAM);
+            \redirect_header('index.php', 3, \_MD_WGSIMPLEACC_INVALID_PARAM);
         }
         $filesObj = $filesHandler->get($filId);
+        if (!\is_object($filesObj)) {
+            \redirect_header('index.php?op=list', 2, \_MD_WGSIMPLEACC_INVALID_PARAM);
+        }
         // Check permissions
         if (!$permissionsHandler->getPermFilesEdit($filesObj->getVar('fil_submitter'))) {
             \redirect_header('index.php', 3, \_NOPERM);
         }
         $filName = $filesObj->getVar('fil_name');
         $filTraid = $filesObj->getVar('fil_traid');
-        if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
+        if (1 == Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('files.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($helper->getConfig('use_filhistories')) {
                 $filesHandler->saveHistoryFiles($filId);
             } else {
-                \unlink(\XOOPS_ROOT_PATH . '/uploads/wgsimpleacc/files/' . $filName);
+                if (\is_file(\XOOPS_ROOT_PATH . '/uploads/wgsimpleacc/files/' . $filName)) {
+                    \unlink(\XOOPS_ROOT_PATH . '/uploads/wgsimpleacc/files/' . $filName);
+                }
             }
             if ($filesHandler->delete($filesObj)) {
                 if (0 === $filTraid) {
-                    \redirect_header('files.php?op=filedir_list', 2, \_MA_WGSIMPLEACC_FORM_DELETE_OK);
+                    \redirect_header('files.php?op=filedir_list', 2, \_MD_WGSIMPLEACC_FORM_DELETE_OK);
                 } else {
-                    \redirect_header('files.php?op=list&amp;fil_traid=' . $filTraid . $traOp, 3, \_MA_WGSIMPLEACC_FORM_DELETE_OK);
+                    \redirect_header('files.php?op=list&fil_traid=' . $filTraid . $traOp, 3, \_MD_WGSIMPLEACC_FORM_DELETE_OK);
                 }
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $filesObj->getHtmlErrors());
@@ -427,7 +453,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'fil_id' => $filId, 'op' => 'delete', 'traOp' => $traOp],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGSIMPLEACC_FORM_SURE_DELETE, $filesObj->getVar('fil_name')), _MA_WGSIMPLEACC_FORM_DELETE_CONFIRM, _MA_WGSIMPLEACC_FORM_DELETE_LABEL);
+                \sprintf(\_MD_WGSIMPLEACC_FORM_SURE_DELETE, $filesObj->getVar('fil_name')), _MD_WGSIMPLEACC_FORM_DELETE_CONFIRM, _MD_WGSIMPLEACC_FORM_DELETE_LABEL);
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
@@ -439,21 +465,23 @@ switch ($op) {
         }
         $fileName = Request::getString('fil_temp');
         $filePath = \XOOPS_ROOT_PATH . '/uploads/wgsimpleacc/temp/' . $fileName;
-        \unlink($filePath);
-        \redirect_header('files.php?op=list&amp;fil_traid=' . $filTraid . $traOp, 3, \_MA_WGSIMPLEACC_FORM_DELETE_OK);
+        if (\is_file($filePath)) {
+            \unlink($filePath);
+        }
+        \redirect_header('files.php?op=list&fil_traid=' . $filTraid . $traOp, 3, \_MD_WGSIMPLEACC_FORM_DELETE_OK);
         break;
 }
 
 // Breadcrumbs
-$xoBreadcrumbs[] = ['title' => \_MA_WGSIMPLEACC_FILES];
+$xoBreadcrumbs[] = ['title' => \_MD_WGSIMPLEACC_FILES];
 
 // Keywords
 wgsimpleaccMetaKeywords($helper->getConfig('keywords') . ', ' . \implode(',', $keywords));
 unset($keywords);
 
 // Description
-wgsimpleaccMetaDescription(\_MA_WGSIMPLEACC_FILES_DESC);
+wgsimpleaccMetaDescription(\_MD_WGSIMPLEACC_FILES_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGSIMPLEACC_URL . '/files.php');
 $GLOBALS['xoopsTpl']->assign('wgsimpleacc_upload_url', \WGSIMPLEACC_UPLOAD_URL);
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

@@ -112,7 +112,7 @@ require_once __DIR__ . '/main.php';
 \define('_AM_WGSIMPLEACC_PERMISSIONS_ACCOUNT_ADMIN', 'Permissions to  edit/delete all accounts');
 \define('_AM_WGSIMPLEACC_PERMISSIONS_ACCOUNT_SUBMIT', 'Permissions to submit account');
 \define('_AM_WGSIMPLEACC_PERMISSIONS_ACCOUNT_VIEW', 'Permissions to view accounts');
-\define('_AM_WGSIMPLEACC_PERMISSIONS_BALANCES_ADMIN', 'Permissions to  edit/delete all balances');
+\define('_AM_WGSIMPLEACC_PERMISSIONS_BALANCE_ADMIN', 'Permissions to  edit/delete all balances');
 \define('_AM_WGSIMPLEACC_PERMISSIONS_BALANCE_SUBMIT', 'Permissions to create balance');
 \define('_AM_WGSIMPLEACC_PERMISSIONS_BALANCE_VIEW', 'Permissions to view balances');
 \define('_AM_WGSIMPLEACC_PERMISSIONS_TRATEMPLATE_ADMIN', 'Permissions to edit/delete all transaction templates');

@@ -12,7 +12,7 @@
 /**
  * wgSimpleAcc module for xoops
  *
- * @copyright      2020 XOOPS Project (https://xooops.org)
+ * @copyright      2026 XOOPS Project (https://xooops.org)
  * @license        GPL 2.0 or later
  * @package        wgsimpleacc
  * @author         Goffy - XOOPS Development Team - Email:<webmaster@wedega.com> - Website:<https://xoops.wedega.com>
@@ -23,7 +23,7 @@ use XoopsModules\Wgsimpleacc;
 use XoopsModules\Wgsimpleacc\Constants;
 use XoopsModules\Wgsimpleacc\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // It recovered the value of argument op in URL$
 $op    = Request::getCmd('op', 'list');
 $start = Request::getInt('start');
@@ -36,9 +36,9 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgsimpleacc_admin_allocations.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('allocations.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('allocations.php'));
         $adminObject->addItemButton(\_AM_WGSIMPLEACC_ADD_ALLOCATION, 'allocations.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $allocationsCount = $allocationsHandler->getCountAllocations();
         $allocationsAll = $allocationsHandler->getAllAllocations($start, $limit);
         $GLOBALS['xoopsTpl']->assign('allocations_count', $allocationsCount);
@@ -70,14 +70,14 @@ switch ($op) {
                 $GLOBALS['xoopsTpl']->assign('pagenav', $pagenav->renderNav());
             }
         } else {
-            $GLOBALS['xoopsTpl']->assign('error', \_MA_WGSIMPLEACC_THEREARENT_ALLOCATIONS);
+            $GLOBALS['xoopsTpl']->assign('error', \_MD_WGSIMPLEACC_THEREARENT_ALLOCATIONS);
         }
         break;
     case 'new':
         $templateMain = 'wgsimpleacc_admin_allocations.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('allocations.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('allocations.php'));
         $adminObject->addItemButton(\_AM_WGSIMPLEACC_LIST_ALLOCATIONS, 'allocations.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $allocationsObj = $allocationsHandler->create();
         $form = $allocationsObj->getFormAllocations($start, $limit, 'list', false, true);
@@ -113,7 +113,7 @@ switch ($op) {
         $allocationsObj->setVar('all_submitter', Request::getInt('all_submitter'));
         // Insert Data
         if ($allocationsHandler->insert($allocationsObj)) {
-            \redirect_header('allocations.php?op=list', 2, \_MA_WGSIMPLEACC_FORM_OK);
+            \redirect_header('allocations.php?op=list', 2, \_MD_WGSIMPLEACC_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $allocationsObj->getHtmlErrors());
@@ -122,10 +122,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgsimpleacc_admin_allocations.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('allocations.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('allocations.php'));
         $adminObject->addItemButton(\_AM_WGSIMPLEACC_ADD_ALLOCATION, 'allocations.php?op=new');
         $adminObject->addItemButton(\_AM_WGSIMPLEACC_LIST_ALLOCATIONS, 'allocations.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $allocationsObj = $allocationsHandler->get($allId);
         $form = $allocationsObj->getFormAllocations($start, $limit, 'list',false, true);
@@ -133,15 +133,15 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgsimpleacc_admin_allocations.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('allocations.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('allocations.php'));
         $allocationsObj = $allocationsHandler->get($allId);
         $allName = $allocationsObj->getVar('all_name');
-        if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
+        if (1 == Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('allocations.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($allocationsHandler->delete($allocationsObj)) {
-                \redirect_header('allocations.php', 3, \_MA_WGSIMPLEACC_FORM_DELETE_OK);
+                \redirect_header('allocations.php', 3, \_MD_WGSIMPLEACC_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $allocationsObj->getHtmlErrors());
             }
@@ -149,10 +149,10 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'all_id' => $allId, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGSIMPLEACC_FORM_SURE_DELETE, $allocationsObj->getVar('all_name')), _MA_WGSIMPLEACC_FORM_DELETE_CONFIRM, _MA_WGSIMPLEACC_FORM_DELETE_LABEL);
+                \sprintf(\_MD_WGSIMPLEACC_FORM_SURE_DELETE, $allocationsObj->getVar('all_name')), _MD_WGSIMPLEACC_FORM_DELETE_CONFIRM, _MD_WGSIMPLEACC_FORM_DELETE_LABEL);
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

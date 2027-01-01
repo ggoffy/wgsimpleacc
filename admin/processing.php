@@ -15,7 +15,7 @@ declare(strict_types=1);
 /**
  * wgSimpleAcc module for xoops
  *
- * @copyright      2020 XOOPS Project (https://xooops.org)
+ * @copyright      2026 XOOPS Project (https://xooops.org)
  * @license        GPL 2.0 or later
  * @package        wgsimpleacc
  * @author         XOOPS Development Team - Email:<webmaster@wedega.com> - Website:<https://xoops.wedega.com>
@@ -26,7 +26,7 @@ use XoopsModules\Wgsimpleacc;
 use XoopsModules\Wgsimpleacc\Constants;
 use XoopsModules\Wgsimpleacc\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // It recovered the value of argument op in URL$
 $op = Request::getCmd('op', 'list');
 // Request pro_id
@@ -39,9 +39,9 @@ switch ($op) {
         $start = Request::getInt('start');
         $limit = Request::getInt('limit', $helper->getConfig('adminpager'));
         $templateMain = 'wgsimpleacc_admin_processing.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('processing.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('processing.php'));
         $adminObject->addItemButton(\_AM_WGSIMPLEACC_ADD_PROCESSING, 'processing.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $processingCount = $processingHandler->getCountProcessing();
         $processingAll = $processingHandler->getAllProcessing($start, $limit);
         $GLOBALS['xoopsTpl']->assign('processing_count', $processingCount);
@@ -62,14 +62,14 @@ switch ($op) {
                 $GLOBALS['xoopsTpl']->assign('pagenav', $pagenav->renderNav());
             }
         } else {
-            $GLOBALS['xoopsTpl']->assign('error', \_MA_WGSIMPLEACC_THEREARENT_PROCESSING);
+            $GLOBALS['xoopsTpl']->assign('error', \_MD_WGSIMPLEACC_THEREARENT_PROCESSING);
         }
         break;
     case 'new':
         $templateMain = 'wgsimpleacc_admin_processing.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('processing.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('processing.php'));
         $adminObject->addItemButton(\_AM_WGSIMPLEACC_LIST_PROCESSING, 'processing.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $processingObj = $processingHandler->create();
         $form = $processingObj->getFormprocessing();
@@ -97,7 +97,7 @@ switch ($op) {
         $processingObj->setVar('pro_submitter', Request::getInt('pro_submitter'));
         // Insert Data
         if ($processingHandler->insert($processingObj)) {
-            \redirect_header('processing.php?op=list', 2, \_MA_WGSIMPLEACC_FORM_OK);
+            \redirect_header('processing.php?op=list', 2, \_MD_WGSIMPLEACC_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $processingObj->getHtmlErrors());
@@ -106,10 +106,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgsimpleacc_admin_processing.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('processing.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('processing.php'));
         $adminObject->addItemButton(\_AM_WGSIMPLEACC_ADD_PROCESSING, 'processing.php?op=new');
         $adminObject->addItemButton(\_AM_WGSIMPLEACC_LIST_PROCESSING, 'processing.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $processingObj = $processingHandler->get($proId);
         $form = $processingObj->getFormProcessing();
@@ -117,15 +117,15 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgsimpleacc_admin_processing.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('processing.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('processing.php'));
         $processingObj = $processingHandler->get($proId);
         $cliName = $processingObj->getVar('cli_name');
-        if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
+        if (1 == Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('processing.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($processingHandler->delete($processingObj)) {
-                \redirect_header('processing.php', 3, \_MA_WGSIMPLEACC_FORM_DELETE_OK);
+                \redirect_header('processing.php', 3, \_MD_WGSIMPLEACC_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $processingObj->getHtmlErrors());
             }
@@ -133,7 +133,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'pro_id' => $proId, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGSIMPLEACC_FORM_SURE_DELETE, $processingObj->getVar('pro_text')), _MA_WGSIMPLEACC_FORM_DELETE_CONFIRM, _MA_WGSIMPLEACC_FORM_DELETE_LABEL);
+                \sprintf(\_MD_WGSIMPLEACC_FORM_SURE_DELETE, $processingObj->getVar('pro_text')), _MD_WGSIMPLEACC_FORM_DELETE_CONFIRM, _MD_WGSIMPLEACC_FORM_DELETE_LABEL);
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
@@ -149,10 +149,10 @@ switch ($op) {
         }
         // Insert Data
         if ($processingHandler->insert($processingObj)) {
-            \redirect_header('processing.php?op=list', 2, \_MA_WGSIMPLEACC_FORM_OK);
+            \redirect_header('processing.php?op=list', 2, \_MD_WGSIMPLEACC_FORM_OK);
         } else {
-            \redirect_header('processing.php?op=list', 2, \_MA_WGSIMPLEACC_ERROR_SAVE);
+            \redirect_header('processing.php?op=list', 2, \_MD_WGSIMPLEACC_ERROR_SAVE);
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';
